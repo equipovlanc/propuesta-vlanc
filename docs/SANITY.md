@@ -11,23 +11,40 @@
 
 ## Ciclo de un cambio de esquema
 
-1. **Claude** edita [../sanity/proposal.schema.ts](../sanity/proposal.schema.ts) en este repo.
-2. **Claude** adapta la web si el campo nuevo cambia lo que se ve, y hace commit y push.
-   Vercel despliega solo.
-3. **Jose** copia el archivo a `<studio>/schemaTypes/proposal.schema.ts`.
-4. **Jose** ejecuta `npm run deploy` en la carpeta del Studio.
-5. Solo si hace falta: **Jose** ejecuta la migración (ver más abajo).
+1. Se edita [../sanity/proposal.schema.ts](../sanity/proposal.schema.ts) en este repo, y la web si
+   el campo nuevo cambia lo que se ve.
+2. Se copia el archivo a `<studio>/schemaTypes/proposal.schema.ts` (Claude o Jose).
+3. **Se sube primero el Studio** (commit y push en su repo) y se publica:
+   `npx sanity deploy --url propuestasvlanc -y`.
+4. **Después, la web**: commit y push. Vercel despliega solo.
+5. Solo si hace falta: la migración (ver más abajo).
 
-El paso 2 y los pasos 3-4 son independientes: la web nunca se rompe por ir por
-delante del Studio, porque un campo que todavía no existe se lee como `undefined`,
-y el convenio `isActive !== false` lo interpreta como visible.
+Para la web no importa quién va primero: nunca se rompe por ir por delante del Studio,
+porque un campo que todavía no existe se lee como `undefined` y el convenio
+`isActive !== false` lo interpreta como visible. El orden es por la CI: la de la web
+compara su esquema con el `main` del Studio y, si la web sube antes, sale en rojo.
 
-Para comprobar si las dos copias del esquema están sincronizadas:
+`python scripts/comprobar.py` (en cualquiera de los dos repos) comprueba que las dos copias
+son idénticas, sin mirar los finales de línea, y avisa de migraciones `.ts` sin copiar. Lo hace
+`scripts/esquema_igual.py`, el mismo fichero en los dos repos. En la CI de la web, el Studio
+se baja con una clave de despliegue de solo lectura (secreto `STUDIO_DEPLOY_KEY`); la CI del
+Studio no compara.
 
-```bash
-diff <(tr -d '\r' < sanity/proposal.schema.ts) \
-     <(tr -d '\r' < "C:/Users/jgont/VLANC/WEB/propuestasvlanc(SANITYSTUDIO)/schemaTypes/proposal.schema.ts")
-```
+## Publicar y migrar desde Claude
+
+Claude puede publicar el Studio y ejecutar migraciones: el CLI usa la sesión de
+`sanity login` que ya está activa en esta máquina. Las banderas `-y` (deploy) y
+`--no-confirm` (migraciones) son imprescindibles, porque la herramienta Bash no tiene
+teclado y cualquier pregunta interactiva deja el comando colgado.
+
+`--url propuestasvlanc` también es obligatorio: `sanity.cli.ts` no guarda el host, así
+que sin esa bandera el CLI pregunta a dónde publicar y en modo desatendido podría crear
+un Studio nuevo en otra dirección. (La clave `studioHost` está deprecada en el CLI 6 y su
+sustituta, `deployment.appId`, no se puede consultar desde el CLI: de ahí que vaya por
+bandera.)
+
+El `sanity.cli.ts` del Studio ya declara `projectId` y `dataset`, así que los comandos de
+migración **no** necesitan `--project` ni `--dataset`.
 
 ## Interruptores de visibilidad
 

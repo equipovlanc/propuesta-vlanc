@@ -12,6 +12,20 @@ dist
 dist-ssr
 *.local
 
+# Secretos (las plantillas .env.example sí van al repo)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+
+# Python (scripts/comprobar.py)
+__pycache__/
+*.pyc
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -1,20 +1,50 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Propuestas VLANC
 
-# Run and deploy your AI Studio app
+Propuesta de honorarios de arquitectura de VLANC, navegable como una presentación de diapositivas a pantalla
+completa. Cada cliente tiene la suya, identificada por un *slug* en la URL (`?slug=<cliente>`). Todo el contenido
+vive en Sanity (proyecto `j14bbmni`, dataset `production`).
 
-This contains everything you need to run your app locally.
+El proyecto son **dos repos**:
 
-View your app in AI Studio: https://ai.studio/apps/0527c3a9-0d43-4bc2-8736-4f9a8bd4baea
+- **Este, la web** (React 19 + Vite): GitHub `equipovlanc/propuesta-vlanc`, desplegada en Vercel. Aquí está toda
+  la documentación, y aquí se edita el esquema de Sanity (`sanity/proposal.schema.ts`).
+- **El Studio de Sanity**: GitHub `equipovlanc/propuestas-vlanc-sanity` (privado), carpeta local
+  `C:\Users\jgont\VLANC\WEB\propuestasvlanc(SANITYSTUDIO)`, publicado en https://propuestasvlanc.sanity.studio.
+  El esquema se copia allí y tiene que ser idéntico.
 
-## Run Locally
+## Cómo arrancarlo
 
-**Prerequisites:**  Node.js
+Necesita Node.js.
 
+```
+npm install
+npm run dev          # http://localhost:3000/?slug=<cliente>  (sin slug va al contenido de reserva)
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+No necesita claves: el dataset de Sanity es de lectura pública.
+
+## Cómo comprobarlo
+
+```
+python scripts/comprobar.py            # lint, build, esquema idéntico al del Studio y secretos
+python scripts/comprobar.py --rapido   # lo rápido, antes de cada commit
+```
+
+Necesita la carpeta del Studio al lado (o su ruta en la variable `OTRO_REPO`). La CI
+(`.github/workflows/ci.yml`) ejecuta lo mismo en cada push, bajando el Studio con una clave de solo lectura, y busca
+secretos con gitleaks.
+
+## Cómo publicarlo
+
+Cada push a `main` lo despliega Vercel solo. El Studio se publica desde su carpeta con
+`npx sanity deploy --url propuestasvlanc -y`. Al cambiar el esquema, primero se sube el Studio y después la web.
+
+## Documentos
+
+- `CLAUDE.md`: reglas de oro y acoplamientos frágiles.
+- `docs/ROADMAP.md`: estado y siguiente paso.
+- `docs/BITACORA.md`: una entrada por sesión.
+- `CHANGELOG.md`: cada cambio, con lo que hubo que hacer en el Studio.
+- `docs/DECISIONES.md`: lo decidido, que no se reabre.
+- `docs/ARQUITECTURA.md` y `docs/SANITY.md`: cómo funciona la web y el contenido.
+- `docs/specs/`: una especificación por tarea grande.

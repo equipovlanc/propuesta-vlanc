@@ -1,0 +1,60 @@
+# Integración continua de la plantilla común: el mismo comando que en local, más un escáner de secretos.
+# Además baja el Studio de Sanity (repo privado, con una clave de despliegue de solo lectura) para que
+# scripts/esquema_igual.py compruebe que el esquema es idéntico en los dos repos.
+name: comprobar
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Studio de Sanity (main), para comparar el esquema
+        uses: actions/checkout@v7
+        with:
+          repository: equipovlanc/propuestas-vlanc-sanity
+          ssh-key: ${{ secrets.STUDIO_DEPLOY_KEY }}
+          path: _studio
+      # Fuera del repo: tsconfig no tiene «include» y tsc se pondría a compilar también el Studio.
+      - name: Saca el Studio del espacio de trabajo
+        run: mv _studio "$RUNNER_TEMP/studio"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: 24
+      - name: Dependencias
+        run: |
+          if [ -f package-lock.json ]; then npm ci; fi
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if ls tests/test_*.py >/dev/null 2>&1; then pip install pytest; fi
+      - name: scripts/comprobar.py
+        env:
+          OTRO_REPO: ${{ runner.temp }}/studio
+        run: python scripts/comprobar.py
+
+  secretos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: gitleaks (todo el historial)
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --verbose .

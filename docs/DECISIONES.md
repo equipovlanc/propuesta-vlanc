@@ -106,6 +106,32 @@ producción.
 - Los tipos de documento nuevos habría que registrarlos en el `sanity.config.ts` del
   Studio, que no está en este repo. Hasta ahora no ha hecho falta: todo cuelga del
   único tipo `proposal`.
+- Desde [D11](#d11), la comprobación de los dos repos exige que las dos copias sean
+  idénticas.
+
+---
+
+<a id="d11"></a>
+## D11 · Método común en los dos repos, y el esquema idéntico se comprueba
+**2026-12-04 · cerrada**
+
+- Jose: «Pon este proyecto al día con el método común […] sin crear repos nuevos y sin
+  pisar lo que ya existe. […] El comprobar tiene que usar npm run lint y npm run build, y
+  además verificar que el esquema de los dos repos es idéntico.»
+
+El proyecto adopta la plantilla común. **La web lleva el método completo**: ROADMAP,
+BITÁCORA y `scripts/comprobar.py`, además de lo que ya había. CHANGELOG sigue siendo el
+registro de cada cambio y de lo que le toca a Jose en el Studio; la BITÁCORA, una línea por
+sesión que enlaza a él. **El Studio es un repo satélite**, con comprobación y CI propias y
+`docs/` que remiten aquí.
+
+**Consecuencias.**
+- `scripts/esquema_igual.py`, el mismo fichero en los dos repos, deja en rojo la
+  comprobación si los esquemas difieren, y solo avisa de las migraciones sin copiar (D9).
+- La CI de la web baja el Studio con una clave de despliegue de solo lectura (secreto
+  `STUDIO_DEPLOY_KEY`); la CI del Studio no compara. Por eso, **al cambiar el esquema se
+  sube primero el Studio y después la web**.
+- Las decisiones nuevas llevan la frase de Jose. Las anteriores (D1–D10) se quedan como estaban.
 
 ---
 

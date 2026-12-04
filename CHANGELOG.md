@@ -8,6 +8,27 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-04 · Método común en los dos repos: comprobación con el esquema idéntico y CI
+**[web]** · Studio: `bb988b0` (ya subido; no hay que publicarlo, el esquema no cambia)
+
+El proyecto sigue ahora la plantilla común ([D11](docs/DECISIONES.md#d11)), sin pisar
+lo que había:
+
+- **`python scripts/comprobar.py`**, en los dos repos: `npm run lint`, `npm run build`
+  (en el Studio, además, `eslint` y `tsc`), secretos con gitleaks y
+  `scripts/esquema_igual.py`, que deja en rojo si el esquema difiere entre la web y el
+  Studio y avisa de migraciones sin copiar. Sustituye al `diff` manual.
+- **CI en los dos repos** (comprobar y secretos). La de la web baja el Studio con una
+  clave de despliegue de solo lectura (secreto `STUDIO_DEPLOY_KEY`) y compara el esquema
+  con su `main`. **Nuevo orden al cambiar el esquema: primero se sube el Studio y después
+  la web.**
+- Web: `docs/ROADMAP.md`, `docs/BITACORA.md` y `docs/specs/_plantilla.md` nuevos; README
+  real en lugar del de AI Studio; CLAUDE.md recortado a 99 líneas (las explicaciones de
+  `--url` y `-y` pasan a `docs/SANITY.md`); `/arranque` y `/cierre` adaptados.
+- Studio: repo satélite, con README, CLAUDE.md corto y `docs/` que remiten aquí.
+
+---
+
 ## 2026-11-02 · La diapositiva divisoria sin vídeo ya no sale en blanco
 **[web]**
 

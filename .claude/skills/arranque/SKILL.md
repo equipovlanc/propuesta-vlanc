@@ -18,9 +18,14 @@ comando; solo mira y reporta.
 Lee, si no están ya en el contexto de esta sesión:
 
 - `CLAUDE.md` — reglas de oro y acoplamientos frágiles.
+- `docs/ROADMAP.md` — estado, «Siguiente paso» y lo pendiente de Jose.
+- La última entrada de `docs/BITACORA.md` — la sesión anterior.
 - `docs/DECISIONES.md` — decisiones cerradas que no se reabren.
 - Las dos últimas entradas de `CHANGELOG.md` — qué se hizo la última vez y si dejó
   algo a medias.
+
+Apunta el commit de inicio (`git log -1 --format=%h`), en este repo y en el del Studio:
+va en la entrada de la bitácora al cerrar.
 
 ## 2. Estado del repo
 
@@ -34,10 +39,19 @@ sin traer.
 ## 3. ¿Esquema sincronizado con el Studio?
 
 ```bash
-diff <(tr -d '\r' < sanity/proposal.schema.ts) \
-     <(tr -d '\r' < "C:/Users/jgont/VLANC/WEB/propuestasvlanc(SANITYSTUDIO)/schemaTypes/proposal.schema.ts") \
-  && echo "ESQUEMA SINCRONIZADO" || echo "ESQUEMA DIVERGENTE (ver diff arriba)"
+python scripts/esquema_igual.py
 ```
+
+Dice también qué migraciones `.ts` faltan o difieren en el Studio. Para ver la
+diferencia del esquema:
+
+```bash
+diff <(tr -d '\r' < sanity/proposal.schema.ts) \
+     <(tr -d '\r' < "C:/Users/jgont/VLANC/WEB/propuestasvlanc(SANITYSTUDIO)/schemaTypes/proposal.schema.ts")
+```
+
+Mira además el estado git del Studio (`git -C "<studio>" status --short`): cambios sin
+subir allí dejarán en rojo la CI de la web.
 
 Si divergen hay dos posibilidades, y hay que distinguirlas antes de seguir:
 
