@@ -4,6 +4,14 @@ Una entrada por sesión, la más reciente arriba: commit de inicio, qué se hizo
 `CHANGELOG.md`, que lleva el detalle) y qué sigue. Las de meses anteriores, a `docs/bitacora/AAAA-MM.md`.
 Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
 
+## 2026-12-09 · Studio VIVE VLANC con vista en vivo
+
+- **Inicio:** web `3ba560c` · Studio `bb988b0`.
+- **Hecho:** segundo espacio del Studio (VIVE VLANC: marca, pestañas por diapositiva y Vista en vivo); el Clásico
+  pasa a `/clasico`. En la web, `sanity/live.tsx` (web `3a3849f`, Studio `153e688` y `5d17417`, publicado).
+  Comprobado en local y en producción. Ver CHANGELOG y D12.
+- **Siguiente:** que Jose lo pruebe y lo dé por bueno.
+
 ## 2026-12-04 · Método común en los dos repos
 
 - **Inicio:** web `de9f284` · Studio `7ef4259`.

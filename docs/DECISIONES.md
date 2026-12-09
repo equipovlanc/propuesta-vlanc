@@ -134,7 +134,8 @@ Jose no lo necesita, así que no se corre ese riesgo.
 - Las pestañas van por encima del esquema (`vive/pestanas.ts` del Studio): el esquema sigue idéntico en los dos
   repos, sin migración. Un campo de primer nivel nuevo hay que añadirlo también allí.
 - Con varios espacios, Sanity exige una dirección para cada uno: el Clásico pasa de `/` a `/clasico`. Los enlaces
-  antiguos a una propuesta concreta dejan de valer; la raíz sigue llevando al Clásico.
+  antiguos a una propuesta concreta dejan de valer (muestran «Workspace not found» con un botón que lleva al
+  Clásico); la raíz sigue llevando al Clásico.
 - No volver a proponer el «pincho y edito» salvo que Jose lo pida.
 
 ---

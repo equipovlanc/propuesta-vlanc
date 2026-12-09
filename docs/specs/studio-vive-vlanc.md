@@ -37,9 +37,9 @@
 
 ## Terminado cuando
 
-- [ ] `python scripts/comprobar.py` en verde en los dos repos y la CI en verde.
-- [ ] En local: el espacio VIVE VLANC abre una propuesta en Presentation y un cambio sin publicar se ve en la vista
+- [x] `python scripts/comprobar.py` en verde en los dos repos y la CI en verde.
+- [x] En local: el espacio VIVE VLANC abre una propuesta en Presentation y un cambio sin publicar se ve en la vista
       previa en menos de 2 segundos.
-- [ ] La web publicada se ve igual que antes (misma propuesta, mismos datos) fuera del Studio.
-- [ ] El espacio Clásico conserva todas las funciones de hoy.
+- [x] La web publicada se ve igual que antes (misma propuesta, mismos datos) fuera del Studio.
+- [x] El espacio Clásico conserva todas las funciones de hoy.
 - [ ] Jose lo ha probado y dado por bueno.

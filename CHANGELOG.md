@@ -8,6 +8,27 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-09 · Studio con dos espacios: Clásico y VIVE VLANC con vista en vivo
+**[web]** · **[Studio desplegado]** · Studio: `153e688`, `5d17417` (subidos y publicados) · Decisión: [D12](docs/DECISIONES.md#d12)
+
+- **Studio** (publicado en propuestasvlanc.sanity.studio): dos espacios con el mismo proyecto y los mismos datos,
+  y un selector arriba a la izquierda para pasar de uno a otro.
+  - **Clásico** (`/clasico`): el de siempre, sin cambios. La raíz lleva aquí.
+  - **VIVE VLANC** (`/vive`): colores y logo de VLANC, una pestaña por diapositiva en el orden de la web
+    (`vive/pestanas.ts`, por encima del esquema; no cambia ni hay migración) y la herramienta **Vista en vivo**
+    (Presentation). La vista en vivo pone la propuesta real al lado del formulario y la actualiza con el borrador
+    mientras se escribe, antes de publicar. Comprobado en producción con `nombre-nombre`: el cambio se ve en 1,5 s.
+  - Los enlaces antiguos sin `/clasico` muestran «Workspace not found», con un botón que lleva al Clásico.
+  - `sanity.cli.ts` guarda ya el `appId` del Studio publicado.
+- **Web:** `sanity/live.tsx` recibe los borradores desde el Studio, sin «pincho y edito» (stega). Solo se carga dentro
+  del iframe del Studio y va en un trozo aparte: fuera del Studio la web se ve igual que antes. `@sanity/client` pasa
+  de 6 a 8. El paquete principal crece unos 14 KB comprimidos.
+- **Jose, en el Studio:** nada que copiar ni migrar. Solo probarlo: selector → VIVE VLANC → una propuesta →
+  pestaña «Vista en vivo». El interruptor «Edit» de esa vista no hace nada (es el «pincho y edito», que no se
+  activa).
+
+---
+
 ## 2026-12-04 · Método común en los dos repos: comprobación con el esquema idéntico y CI
 **[web]** · Studio: `bb988b0` (ya subido; no hay que publicarlo, el esquema no cambia)
 

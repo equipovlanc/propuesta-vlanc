@@ -32,6 +32,14 @@ Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y datas
   `SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 npm run dev` (puerto 3333). Hace falta añadir antes los dos
   orígenes a CORS (`npx sanity cors add http://localhost:3333 --credentials` y
   `npx sanity cors add http://localhost:3000 --no-credentials`) y quitarlos al acabar (`npx sanity cors delete …`).
+- Los enlaces de antes del 2026-12-09 (`…/structure/…`, sin `/clasico`) muestran «Workspace not found» con un
+  botón «Go to default workspace» que lleva al Clásico.
+- `propuestasvlanc.sanity.studio` redirige siempre al panel de sanity.io
+  (`https://www.sanity.io/@oMQkTEKpJ/studio/schc08ato8ish370taou4p8j`), que abre el Studio dentro: es cosa de la
+  plataforma de Sanity, no de esta configuración. (Para probarlo con Playwright hay que pedir el documento con la
+  cabecera `Sec-Fetch-Dest: iframe` y poner el token en `localStorage`, clave `__studio_auth_token_j14bbmni`.)
+- Aviso inofensivo al publicar: «Workspaces … declare different `auth` configurations». Ninguno de los dos
+  espacios configura `auth`; los dos usan el inicio de sesión normal del proyecto.
 
 ## Ciclo de un cambio de esquema
 
@@ -61,11 +69,10 @@ Claude puede publicar el Studio y ejecutar migraciones: el CLI usa la sesión de
 `--no-confirm` (migraciones) son imprescindibles, porque la herramienta Bash no tiene
 teclado y cualquier pregunta interactiva deja el comando colgado.
 
-`--url propuestasvlanc` también es obligatorio: `sanity.cli.ts` no guarda el host, así
-que sin esa bandera el CLI pregunta a dónde publicar y en modo desatendido podría crear
-un Studio nuevo en otra dirección. (La clave `studioHost` está deprecada en el CLI 6 y su
-sustituta, `deployment.appId`, no se puede consultar desde el CLI: de ahí que vaya por
-bandera.)
+`--url propuestasvlanc` se mantiene por seguridad: desde el 2026-12-09 `sanity.cli.ts` ya
+guarda `deployment.appId` (`schc08ato8ish370taou4p8j`, el del Studio publicado), así que el
+CLI no pregunta a dónde publicar; la bandera asegura además que nunca se cree un Studio
+nuevo en otra dirección.
 
 El `sanity.cli.ts` del Studio ya declara `projectId` y `dataset`, así que los comandos de
 migración **no** necesitan `--project` ni `--dataset`.
