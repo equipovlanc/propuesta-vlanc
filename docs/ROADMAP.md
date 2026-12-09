@@ -22,12 +22,13 @@ Studio tiene dos espacios: Clásico (`/clasico`) y VIVE VLANC (`/vive`, con vist
 - ✅ Trabajos Contemplados: encoge el texto y, si no cabe, reparte en varias páginas (2026-10-06).
 - ✅ La diapositiva divisoria sin vídeo ya no sale en blanco (2026-11-02).
 - ✅ Método común en los dos repos: ROADMAP, BITÁCORA, comprobación con esquema idéntico y CI (2026-12-04).
+- ⏳ Vista propia a la derecha del formulario, ligada diapositiva a diapositiva (spec escrita).
 - ✅ Studio VIVE VLANC: marca, pestañas en el orden de la web y vista en vivo, junto al Clásico (2026-12-09).
 
 ## Siguiente paso
 
-Que Jose pruebe el espacio VIVE VLANC y lo dé por bueno (spec `docs/specs/studio-vive-vlanc.md`, última casilla).
-Después, lo que pida Jose. Al empezar, `python scripts/comprobar.py` para partir de verde.
+Especificación `docs/specs/vista-ligada.md` (vista propia a la derecha del formulario, ligada diapositiva a
+diapositiva) escrita y pendiente de que Jose la apruebe. Al aprobarla, se construye en ese orden.
 
 ## Por decidir
 
