@@ -16,21 +16,28 @@ Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y datas
 | Espacio | Dirección | Qué es |
 |---|---|---|
 | **Clásico** | `/clasico` (la raíz lleva aquí) | El Studio de siempre, sin cambios. |
-| **VIVE VLANC** | `/vive` | Marca de VLANC, una pestaña por diapositiva en el orden de la web y **Vista en vivo**. |
+| **VIVE VLANC** | `/vive` | Marca de VLANC, una pestaña por diapositiva en el orden de la web y la **Vista** ligada a la derecha. |
 
-- **Vista en vivo** es la herramienta Presentation: la propuesta real (la web de Vercel) al lado del formulario,
-  actualizada con los **borradores** mientras se escribe, antes de publicar. La web recibe los datos por
-  postMessage desde el Studio, sin token ([../sanity/live.tsx](../sanity/live.tsx)).
-- A la izquierda de la Vista en vivo hay una **lista de propuestas** (`vive/lista.tsx` del Studio): se puede abrir
-  la pestaña directamente y elegir allí. La portada de la web también se conecta al Studio: sin eso, Presentation
-  se quedaba en «Loading.» y acababa en «Unable to connect».
-- **Sin «pincho y edito»** (stega), decisión de Jose: ver [D12](DECISIONES.md#d12). El interruptor «Edit» que
-  enseña Presentation no hace nada.
+- **Tres columnas** ([D13](DECISIONES.md#d13), spec [vista-ligada](specs/vista-ligada.md)): Propuestas → elegir
+  una → su formulario en medio y la **Vista** (la web real de Vercel) a la derecha, que se abre sola. La Vista se
+  actualiza mientras se escribe (en ~0,5 s), con lo que aún no se ha guardado, antes de publicar.
+- **Ligadas en los dos sentidos:** pasar de diapositiva en la Vista pone el formulario en la pestaña de esa sección
+  (arriba del todo); cambiar de pestaña lleva la web a la primera diapositiva de la sección; abrir o pinchar dentro
+  de una fase, una fase de inversión o un servicio premium lleva la web a esa diapositiva.
+- Cómo está hecho, en el Studio: `vive/vista.tsx` (la Vista: evalúa la consulta con groq-js sobre el documento y se
+  la manda a la web por postMessage, sin token), `vive/ligado.tsx` (envuelve el formulario: abre la Vista y lo liga),
+  `vive/enlace.ts` (canal entre los dos paneles), `vive/secciones.ts` (qué diapositiva es de qué pestaña) y
+  `vive/consulta.ts` (copia **idéntica** de [../sanity/consulta.ts](../sanity/consulta.ts); la comprobación lo
+  exige). En la web: [../sanity/live.tsx](../sanity/live.tsx).
+- **Si cambian los ids de diapositiva** de la web (App.tsx), hay que revisar `vive/secciones.ts`; si no, la Vista
+  sigue funcionando pero el formulario no sabrá a qué pestaña ir.
+- La Vista se puede cerrar (la ✕ de su panel); no vuelve a abrirse hasta abrir otra propuesta.
+- **Sin «pincho y edito»** (stega), decisión de Jose: ver [D12](DECISIONES.md#d12). La antigua «Vista en vivo»
+  (herramienta Presentation) se quitó con D13.
 - Las pestañas son `vive/pestanas.ts` del Studio, puestas **por encima** del esquema: `proposal.schema.ts` no
   cambia. **Al añadir un campo de primer nivel al esquema, añádelo también a `PESTANAS`**; si no, solo sale en
   «All fields».
-- Lo demás del espacio VIVE VLANC está también en `vive/`: el tema (colores de la web), el logo y la
-  configuración de Presentation (qué dirección corresponde a cada propuesta).
+- Lo demás del espacio VIVE VLANC está también en `vive/`: el tema (colores de la web) y el logo.
 - Probar en local: web con `npm run dev` (puerto 3000) y Studio con
   `SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 npm run dev` (puerto 3333). Hace falta añadir antes los dos
   orígenes a CORS (`npx sanity cors add http://localhost:3333 --credentials` y

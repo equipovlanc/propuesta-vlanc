@@ -90,7 +90,10 @@ Romper uno de estos no da error, solo hace que la web mienta.
 - `GEMINI_API_KEY` en `.env.local` es un resto del scaffold de AI Studio: `vite.config.ts` la inyecta y
   nadie la lee.
 - `sanity` es dependencia solo para que compilen los tipos del esquema y las migraciones.
-- Vista en vivo del Studio (espacio VIVE VLANC): [sanity/live.tsx](sanity/live.tsx), solo dentro del iframe de
-  Presentation y cargado aparte. **Sin stega** ([D12](docs/DECISIONES.md#d12)): la web mide los textos para encajarlos.
+- Vista del Studio (espacio VIVE VLANC, a la derecha del formulario y ligada a él, [D13](docs/DECISIONES.md#d13)):
+  [sanity/live.tsx](sanity/live.tsx), solo dentro del iframe y cargado aparte. La consulta está en
+  [sanity/consulta.ts](sanity/consulta.ts) y se copia idéntica a `<studio>/vive/consulta.ts` (lo exige la
+  comprobación). Si cambian los ids de diapositiva, revisar `<studio>/vive/secciones.ts`.
+  **Sin stega** ([D12](docs/DECISIONES.md#d12)): la web mide los textos para encajarlos.
 - La CI de la web lee el Studio con una clave de despliegue de solo lectura (secreto `STUDIO_DEPLOY_KEY`).
 - Windows + Git Bash. Los avisos `LF will be replaced by CRLF` al hacer commit son normales.

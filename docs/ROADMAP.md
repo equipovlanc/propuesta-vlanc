@@ -13,7 +13,8 @@ Cada fase y cada tarea lleva su marca al principio de la línea o del título: �
 En producción: la web en Vercel (`equipovlanc/propuesta-vlanc`, cada push a `main` se despliega) y el Studio en
 propuestasvlanc.sanity.studio (`equipovlanc/propuestas-vlanc-sanity`). Esquema y migraciones idénticos en los dos
 repos. Desde el 2026-12-04, los dos siguen el método común ([D11](DECISIONES.md#d11)). Desde el 2026-12-09, el
-Studio tiene dos espacios: Clásico (`/clasico`) y VIVE VLANC (`/vive`, con vista en vivo) ([D12](DECISIONES.md#d12)).
+Studio tiene dos espacios: Clásico (`/clasico`) y VIVE VLANC (`/vive`) ([D12](DECISIONES.md#d12)); en VIVE VLANC, el
+formulario en medio y la Vista de la web a la derecha, ligados diapositiva a diapositiva ([D13](DECISIONES.md#d13)).
 
 ## Plan
 
@@ -22,13 +23,14 @@ Studio tiene dos espacios: Clásico (`/clasico`) y VIVE VLANC (`/vive`, con vist
 - ✅ Trabajos Contemplados: encoge el texto y, si no cabe, reparte en varias páginas (2026-10-06).
 - ✅ La diapositiva divisoria sin vídeo ya no sale en blanco (2026-11-02).
 - ✅ Método común en los dos repos: ROADMAP, BITÁCORA, comprobación con esquema idéntico y CI (2026-12-04).
-- ⏳ Vista propia a la derecha del formulario, ligada diapositiva a diapositiva (spec escrita).
 - ✅ Studio VIVE VLANC: marca, pestañas en el orden de la web y vista en vivo, junto al Clásico (2026-12-09).
+- 🔄 Vista propia a la derecha del formulario, ligada diapositiva a diapositiva (hecha y probada en producción el
+  2026-12-09; falta que Jose la dé por buena).
 
 ## Siguiente paso
 
-Especificación `docs/specs/vista-ligada.md` (vista propia a la derecha del formulario, ligada diapositiva a
-diapositiva) escrita y pendiente de que Jose la apruebe. Al aprobarla, se construye en ese orden.
+Vista ligada ([D13](DECISIONES.md#d13), spec `docs/specs/vista-ligada.md`) construida, publicada y probada en
+producción. Falta que Jose la pruebe; con su visto bueno, se marca ✅ y la última casilla de la spec.
 
 ## Por decidir
 
@@ -36,8 +38,8 @@ diapositiva) escrita y pendiente de que Jose la apruebe. Al aprobarla, se constr
 
 ## Pendiente de Jose
 
-1. Probar el Studio VIVE VLANC (selector arriba a la izquierda → VIVE VLANC → una propuesta → «Vista en vivo») y
-   darlo por bueno. (La migración cosmética `activar-botones.ts` queda sin ejecutar a propósito: D9.)
+1. Probar el Studio VIVE VLANC (selector arriba a la izquierda → VIVE VLANC → Propuestas → una propuesta: la Vista
+   se abre sola a la derecha) y darlo por bueno. (La migración cosmética `activar-botones.ts` queda sin ejecutar a propósito: D9.)
 
 ## Procesos abiertos
 

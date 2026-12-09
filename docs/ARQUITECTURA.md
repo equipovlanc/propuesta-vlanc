@@ -18,15 +18,23 @@ está dentro de un objeto que se proyecta campo a campo (los `logos`, por ejempl
 Si no hay slug o no existe la propuesta, [StudioLanding.tsx](../components/StudioLanding.tsx)
 cae sobre la última propuesta creada.
 
-La consulta vive en la constante `PROPOSAL_QUERY` de App.tsx y la usan dos caminos:
+La consulta vive en [sanity/consulta.ts](../sanity/consulta.ts) (`PROPOSAL_PROJECTION` y
+`PROPOSAL_QUERY`). Ese fichero se copia **idéntico** a `<studio>/vive/consulta.ts`, y la comprobación
+falla si difieren ([D13](DECISIONES.md#d13)). La usan dos caminos:
 
 - **Normal** (cualquier visitante): `sanityClient.fetch`, solo lo publicado.
-- **Dentro del Studio** (Vista en vivo del espacio VIVE VLANC, herramienta Presentation): si la web
+- **Dentro del Studio** (la Vista del espacio VIVE VLANC, a la derecha del formulario): si la web
   está dentro de un iframe, App monta además [sanity/live.tsx](../sanity/live.tsx), cargado con
-  `React.lazy` para que no pese en la web normal. El Studio le envía por postMessage el resultado
-  de la misma consulta con los **borradores**, y lo reenvía con cada cambio; App lo pone en
-  `proposalData` y todo se recalcula como si hubiera llegado de la carga normal. Sin stega
-  ([D12](DECISIONES.md#d12)): los textos llegan limpios y las medidas de los splitters no cambian.
+  `React.lazy` para que no pese en la web normal (0,8 KB). El Studio evalúa la misma proyección con
+  groq-js sobre el documento que se está editando, **incluido lo que aún no se ha guardado**, y le
+  manda el resultado por postMessage (`vlanc:datos`) con cada cambio. App lo pone en `proposalData`
+  y todo se recalcula como si hubiera llegado de la carga normal; el fetch de lo publicado ya no lo
+  pisa. Sin token en la web y sin stega ([D12](DECISIONES.md#d12)): los textos llegan limpios y las
+  medidas de los splitters no cambian.
+- **Enlace diapositiva ↔ formulario:** la web avisa de en qué diapositiva está (`vlanc:diapositiva`,
+  con la lista de ids y si la ha movido alguien) y obedece `vlanc:ir {id}`. El Studio traduce ids a
+  pestañas en `vive/secciones.ts`: si cambian los ids de diapositiva, hay que revisar esa tabla.
+  Al quitar o añadir diapositivas desde el borrador, App conserva la diapositiva por id.
 
 ## Modelo de diapositivas
 

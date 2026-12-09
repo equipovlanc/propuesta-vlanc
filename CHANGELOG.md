@@ -8,6 +8,28 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-09 · Vista propia a la derecha del formulario, ligada diapositiva a diapositiva
+**[web]** · **[Studio desplegado]** · Web: `ebff31b` · Studio: `b4c1d21` (subido y publicado) · Decisión: [D13](docs/DECISIONES.md#d13) · Spec: [vista-ligada](docs/specs/vista-ligada.md)
+
+- **Studio, espacio VIVE VLANC:** Propuestas → elegir una → formulario en medio y **Vista** a la derecha, que se abre
+  sola. Sustituye a la «Vista en vivo» (Presentation), que desaparece; el Clásico no cambia.
+  - La Vista se actualiza mientras se escribe, con lo que aún no se ha guardado: tecleo visto en 0,5–0,8 s.
+  - **Ligadas en los dos sentidos:** pasar de diapositiva en la Vista pone el formulario en la pestaña de esa sección;
+    cambiar de pestaña lleva la web a la primera diapositiva de la sección; abrir una fase, una fase de inversión o un
+    servicio premium lleva la web a esa diapositiva.
+  - Ficheros nuevos en `vive/`: `vista.tsx`, `ligado.tsx`, `enlace.ts`, `secciones.ts` y `consulta.ts`. Se quitan
+    `presentacion.ts` y `lista.tsx`. `groq-js` pasa a dependencia directa.
+- **Web:** la consulta sale de `App.tsx` a `sanity/consulta.ts`, que se copia **idéntica** al Studio
+  (`vive/consulta.ts`); la comprobación lo exige. `sanity/live.tsx` se reescribe con mensajes propios
+  (`vlanc:*`) y sin las librerías de Sanity: el trozo que solo se descarga dentro del Studio pasa de 52 KB a 0,8 KB.
+  Se quitan `@sanity/react-loader`, `@sanity/visual-editing` y `styled-components`. Fuera del Studio la web se ve igual.
+- Probado en local y en el Studio publicado con `nombre-nombre` (borrador temporal, borrado al acabar).
+- **Límites:** al pasar de diapositiva, el formulario va a la pestaña pero no abre la fase concreta. Si se cierra la
+  Vista, no vuelve a abrirse hasta abrir otra propuesta.
+- **Jose, en el Studio:** nada. Recargar la página del Studio y probarlo.
+
+---
+
 ## 2026-12-09 · Vista en vivo: ya no sale «Unable to connect» al abrirla directamente
 **[web]** · **[Studio desplegado]** · Studio: `5d3b755` (subido y publicado)
 

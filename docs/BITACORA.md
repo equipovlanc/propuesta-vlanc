@@ -12,6 +12,9 @@ Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
   Comprobado en local y en producción. Ver CHANGELOG y D12.
 - **Corrección:** Jose vio «Unable to connect» al abrir la Vista en vivo directamente: la portada se conecta y hay
   lista de propuestas a la izquierda (Studio `5d3b755`).
+- **Vista ligada (D13):** Jose pidió la vista a la derecha y ligada al formulario. Spec aprobada y construida: vista
+  propia en lugar de Presentation, consulta compartida (web `ebff31b`, Studio `b4c1d21`, publicado). Probado en local
+  y en producción. Ver CHANGELOG.
 - **Siguiente:** que Jose lo pruebe y lo dé por bueno.
 
 ## 2026-12-04 · Método común en los dos repos

@@ -75,12 +75,12 @@ Una sesión de trabajo, pruebas incluidas. Si se pasa, se para y se vuelve a dar
 
 ## Terminado cuando
 
-- [ ] `python scripts/comprobar.py` en verde en los dos repos y la CI en verde.
-- [ ] Al abrir una propuesta en VIVE VLANC salen lista | formulario | vista, con la vista a la derecha.
-- [ ] Un cambio sin publicar se ve en la vista en 3 s como mucho (prueba con borrador temporal en `nombre-nombre`).
-- [ ] Al pasar de diapositiva en la vista, el formulario cambia a su pestaña. Al cambiar de pestaña o pinchar en la
+- [x] `python scripts/comprobar.py` en verde en los dos repos y la CI en verde.
+- [x] Al abrir una propuesta en VIVE VLANC salen lista | formulario | vista, con la vista a la derecha.
+- [x] Un cambio sin publicar se ve en la vista en 3 s como mucho (prueba con borrador temporal en `nombre-nombre`).
+- [x] Al pasar de diapositiva en la vista, el formulario cambia a su pestaña. Al cambiar de pestaña o pinchar en la
       fase 2, la vista va a esa diapositiva. 10 s quieto después, sin saltos (prueba automática).
-- [ ] La web fuera del Studio se ve igual y no descarga nada nuevo. El Clásico, sin cambios.
-- [ ] Probado en producción, dentro del Studio publicado.
-- [ ] Revisión sin hallazgos de corrección abiertos.
+- [x] La web fuera del Studio se ve igual y no descarga nada nuevo. El Clásico, sin cambios.
+- [x] Probado en producción, dentro del Studio publicado.
+- [x] Revisión sin hallazgos de corrección abiertos.
 - [ ] Jose lo ha probado y dado por bueno.

@@ -113,7 +113,7 @@ producción.
 
 <a id="d13"></a>
 ## D13 · En VIVE VLANC, vista propia a la derecha del formulario, ligada diapositiva a diapositiva
-**2026-12-09 · cerrada**
+**2026-12-09 · cerrada** · La «Vista en vivo» (Presentation) la sustituye [D13](#d13); lo demás sigue en pie.
 
 Jose: «me pareceria que el indice de campos estuviera mas ligado a la pagina concreta, es decir, si cambio de
 diapositiva en la ventana de vista en la de formularios voy al primer punto de esta y viceversa, conforme voy
