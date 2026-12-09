@@ -1,7 +1,7 @@
 # Propuestas VLANC
 
 Propuesta de honorarios de arquitectura de VLANC, navegable como una presentación de diapositivas a pantalla
-completa. Cada cliente tiene la suya, identificada por un *slug* en la URL (`?slug=<cliente>`). Todo el contenido
+completa. Cada cliente tiene la suya, identificada por un *slug* en la dirección (`/<cliente>`). Todo el contenido
 vive en Sanity (proyecto `j14bbmni`, dataset `production`).
 
 El proyecto son **dos repos**:
@@ -10,7 +10,8 @@ El proyecto son **dos repos**:
   la documentación, y aquí se edita el esquema de Sanity (`sanity/proposal.schema.ts`).
 - **El Studio de Sanity**: GitHub `equipovlanc/propuestas-vlanc-sanity` (privado), carpeta local
   `C:\Users\jgont\VLANC\WEB\propuestasvlanc(SANITYSTUDIO)`, publicado en https://propuestasvlanc.sanity.studio.
-  El esquema se copia allí y tiene que ser idéntico.
+  El esquema se copia allí y tiene que ser idéntico. Tiene dos espacios de trabajo: **Clásico** (el de siempre) y
+  **VIVE VLANC**, con la marca, una pestaña por diapositiva y la propuesta al lado, que se actualiza en tiempo real.
 
 ## Cómo arrancarlo
 
@@ -18,7 +19,7 @@ Necesita Node.js.
 
 ```
 npm install
-npm run dev          # http://localhost:3000/?slug=<cliente>  (sin slug va al contenido de reserva)
+npm run dev          # http://localhost:3000/<cliente>  (sin slug, la portada de acceso del estudio)
 ```
 
 No necesita claves: el dataset de Sanity es de lectura pública.

@@ -9,6 +9,30 @@
 | Studio publicado | **propuestasvlanc.sanity.studio** |
 | Esquema en el Studio | `schemaTypes/proposal.schema.ts`, registrado en `schemaTypes/index.ts` |
 
+## Los dos espacios de trabajo del Studio
+
+Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y dataset (los datos son los mismos):
+
+| Espacio | Dirección | Qué es |
+|---|---|---|
+| **Clásico** | `/clasico` (la raíz lleva aquí) | El Studio de siempre, sin cambios. |
+| **VIVE VLANC** | `/vive` | Marca de VLANC, una pestaña por diapositiva en el orden de la web y **Vista en vivo**. |
+
+- **Vista en vivo** es la herramienta Presentation: la propuesta real (la web de Vercel) al lado del formulario,
+  actualizada con los **borradores** mientras se escribe, antes de publicar. La web recibe los datos por
+  postMessage desde el Studio, sin token ([../sanity/live.tsx](../sanity/live.tsx)).
+- **Sin «pincho y edito»** (stega), decisión de Jose: ver [D12](DECISIONES.md#d12). El interruptor «Edit» que
+  enseña Presentation no hace nada.
+- Las pestañas son `vive/pestanas.ts` del Studio, puestas **por encima** del esquema: `proposal.schema.ts` no
+  cambia. **Al añadir un campo de primer nivel al esquema, añádelo también a `PESTANAS`**; si no, solo sale en
+  «All fields».
+- Lo demás del espacio VIVE VLANC está también en `vive/`: el tema (colores de la web), el logo y la
+  configuración de Presentation (qué dirección corresponde a cada propuesta).
+- Probar en local: web con `npm run dev` (puerto 3000) y Studio con
+  `SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 npm run dev` (puerto 3333). Hace falta añadir antes los dos
+  orígenes a CORS (`npx sanity cors add http://localhost:3333 --credentials` y
+  `npx sanity cors add http://localhost:3000 --no-credentials`) y quitarlos al acabar (`npx sanity cors delete …`).
+
 ## Ciclo de un cambio de esquema
 
 1. Se edita [../sanity/proposal.schema.ts](../sanity/proposal.schema.ts) en este repo, y la web si

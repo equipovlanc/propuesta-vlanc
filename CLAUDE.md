@@ -42,8 +42,6 @@ web compara su esquema con el `main` del Studio; en el orden contrario sale en r
 - **Decisiones:** solo existen si Jose las dice; van a `docs/DECISIONES.md` (D11, D12…) con su frase.
 - Dejar siempre dicho qué le toca a Jose en el Studio y qué va solo por Vercel.
 
-Lo escrito en disco sobrevive a la compactación del contexto; lo que solo está en la conversación, no.
-
 ## Comprobar
 
 `python scripts/comprobar.py` (`--rapido` antes de cada commit): `npm run lint` (tsc), `npm run build`,
@@ -52,7 +50,7 @@ avisa de migraciones sin copiar) y secretos con gitleaks. La CI ejecuta lo mismo
 Un rojo en la CI **no frena a Vercel**: se arregla antes de seguir.
 
 ```bash
-npm run dev          # http://localhost:3000 (necesita ?slug o irá al fallback)
+npm run dev          # http://localhost:3000/<slug> (sin slug, la portada de acceso)
 # en la carpeta del Studio:
 npx sanity deploy --url propuestasvlanc -y                 # despliega sin preguntar
 npx sanity migration run <id>                              # simulacro, no escribe
@@ -92,5 +90,7 @@ Romper uno de estos no da error, solo hace que la web mienta.
 - `GEMINI_API_KEY` en `.env.local` es un resto del scaffold de AI Studio: `vite.config.ts` la inyecta y
   nadie la lee.
 - `sanity` es dependencia solo para que compilen los tipos del esquema y las migraciones.
+- Vista en vivo del Studio (espacio VIVE VLANC): [sanity/live.tsx](sanity/live.tsx), solo dentro del iframe de
+  Presentation y cargado aparte. **Sin stega** ([D12](docs/DECISIONES.md#d12)): la web mide los textos para encajarlos.
 - La CI de la web lee el Studio con una clave de despliegue de solo lectura (secreto `STUDIO_DEPLOY_KEY`).
 - Windows + Git Bash. Los avisos `LF will be replaced by CRLF` al hacer commit son normales.

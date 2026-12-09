@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, Suspense, lazy } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -22,6 +22,9 @@ import SectionSlide from './components/SectionSlide';
 import StudioLanding from './components/StudioLanding';
 import CustomCursor from './components/CustomCursor';
 import sanityClient from './sanity/client';
+// Vista en vivo del Studio: solo dentro de un iframe (Presentation), y cargada aparte para no pesar en la web.
+const VistaEnVivo = lazy(() => import('./sanity/live'));
+const enStudio = typeof window !== 'undefined' && window.self !== window.top;
 import { ScrollContext } from './context/ScrollContext';
 import { calculateFinePrintSlides } from './utils/finePrintSplitter';
 import { calculateScopePhaseLayout, type ScopePhaseLayout } from './utils/scopePhasesSplitter';
@@ -58,6 +61,47 @@ const faseTieneBotones = (fase: any): boolean => Boolean(
 );
 
 const esInversion = (id?: string) => id === 'investment' || Boolean(id && id.startsWith('investment-'));
+
+// Consulta de la propuesta. La usan la carga normal y la vista en vivo del Studio (sanity/live.tsx).
+const PROPOSAL_QUERY = `*[_type == "proposal" && slug.current == $slug][0]{
+  ...,
+  "hero": hero{..., "bgVideo": bgVideo.asset->url},
+  "logos": logos{
+    "smallLogo": smallLogo.asset->url, 
+    "mainLogo": mainLogo.asset->url, 
+    "finalLogo": finalLogo.asset->url,
+    "finalLogoVideo": finalLogoVideo.asset->url
+  },
+  "index": index{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
+  "situation": situation{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
+  "mission": mission{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
+  "team": team{..., "members": members[]{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}}},
+  "testimonials": testimonials{..., "items": items[]{..., "img": {"src": img.asset->url, "opacity": img.overlayOpacity}}},
+  "scopeIntro": scopeIntro{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
+  "scopePhases": scopePhases{..., phases[]{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url}},
+  "specialOffers": specialOffers{
+    ..., 
+    conditionalOffer,
+    launchOffer,
+    "callToAction": callToAction{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
+    "popupVideo": popupVideo.asset->url,
+    "overlayLogo": overlayLogo.asset->url
+  },
+  "payment": payment{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
+  "dividerSlide": dividerSlide{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
+  "guarantees": guarantees{..., "items": items[]{..., isActive, "icon": icon.asset->url}},
+  "premiumServices": premiumServices{..., services[]{..., isActive, extraNote, showExtraNote, "image": {"src": image.asset->url, "opacity": image.overlayOpacity}}},
+  "contact": contact{
+    ..., 
+    "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, 
+    "phone": phone{
+        ...,
+        "landline": landline{..., "icon": icon.asset->url},
+        "mobile": mobile{..., "icon": icon.asset->url}
+    },
+    "rrss": rrss[]{..., "icon": icon.asset->url}
+  }
+}`;
 
 const App: React.FC = () => {
   const [proposalData, setProposalData] = useState<any>(null);
@@ -99,46 +143,7 @@ const App: React.FC = () => {
     const fetchProposalData = async () => {
       if (!slug) return;
       try {
-        const query = `*[_type == "proposal" && slug.current == $slug][0]{
-          ...,
-          "hero": hero{..., "bgVideo": bgVideo.asset->url},
-          "logos": logos{
-            "smallLogo": smallLogo.asset->url, 
-            "mainLogo": mainLogo.asset->url, 
-            "finalLogo": finalLogo.asset->url,
-            "finalLogoVideo": finalLogoVideo.asset->url
-          },
-          "index": index{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-          "situation": situation{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-          "mission": mission{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
-          "team": team{..., "members": members[]{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}}},
-          "testimonials": testimonials{..., "items": items[]{..., "img": {"src": img.asset->url, "opacity": img.overlayOpacity}}},
-          "scopeIntro": scopeIntro{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
-          "scopePhases": scopePhases{..., phases[]{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url}},
-          "specialOffers": specialOffers{
-            ..., 
-            conditionalOffer,
-            launchOffer,
-            "callToAction": callToAction{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-            "popupVideo": popupVideo.asset->url,
-            "overlayLogo": overlayLogo.asset->url
-          },
-          "payment": payment{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-          "dividerSlide": dividerSlide{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
-          "guarantees": guarantees{..., "items": items[]{..., isActive, "icon": icon.asset->url}},
-          "premiumServices": premiumServices{..., services[]{..., isActive, extraNote, showExtraNote, "image": {"src": image.asset->url, "opacity": image.overlayOpacity}}},
-          "contact": contact{
-            ..., 
-            "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, 
-            "phone": phone{
-                ...,
-                "landline": landline{..., "icon": icon.asset->url},
-                "mobile": mobile{..., "icon": icon.asset->url}
-            },
-            "rrss": rrss[]{..., "icon": icon.asset->url}
-          }
-        }`;
-        const data = await sanityClient.fetch(query, { slug });
+        const data = await sanityClient.fetch(PROPOSAL_QUERY, { slug });
         if (!data) setError("No se ha encontrado la propuesta solicitada.");
         else setProposalData(data);
       } catch (err) {
@@ -675,8 +680,15 @@ const App: React.FC = () => {
       </div>
     </>
   );
-  if (loading) return <div className="h-screen bg-vlanc-bg flex items-center justify-center text-vlanc-primary font-bold tracking-widest uppercase">Cargando...</div>;
-  if (error) return <div className="h-screen bg-vlanc-bg flex items-center justify-center">{error}</div>;
+  // Dentro del Studio (Presentation), los borradores llegan en vivo y sustituyen a lo cargado.
+  const vistaEnVivo = enStudio && slug ? (
+    <Suspense fallback={null}>
+      <VistaEnVivo query={PROPOSAL_QUERY} slug={slug} onData={(d) => { setProposalData(d); setError(null); setLoading(false); }} />
+    </Suspense>
+  ) : null;
+
+  if (loading) return <>{vistaEnVivo}<div className="h-screen bg-vlanc-bg flex items-center justify-center text-vlanc-primary font-bold tracking-widest uppercase">Cargando...</div></>;
+  if (error) return <>{vistaEnVivo}<div className="h-screen bg-vlanc-bg flex items-center justify-center">{error}</div></>;
 
   const activeSection = sections[currentIndex] || sections[0];
 
@@ -712,6 +724,7 @@ const App: React.FC = () => {
 
   return (
     <ScrollContext.Provider value={direction}>
+      {vistaEnVivo}
       <CustomCursor />
       <div id="app-container" style={{ width: '1920px', height: '1080px', position: 'relative', overflow: 'hidden' }}>
         <div className="relative w-full h-full perspective-[1000px]">

@@ -111,6 +111,34 @@ producción.
 
 ---
 
+<a id="d12"></a>
+## D12 · Studio con dos espacios: Clásico y VIVE VLANC con vista en vivo, sin «pincho y edito»
+**2026-12-09 · cerrada**
+
+- Jose: «seguir pudiendo usar la pagina de sanity como hasta ahora, pero tenerla tambien en version mejorada, con
+  visualizacion de cambios en tiempo real y organizacion en orden exactamente igual que los elementos van
+  apareciendo en la web, sin perder ninguna funcion de las que ahora tenemos, y con los colores y logo de marca
+  vive vlanc.» Y después: «el pincho y edito no es necesario, con tener los cambios en la ventana en tiempo real es
+  suficiente.»
+
+El Studio tiene dos espacios de trabajo sobre los mismos datos: **Clásico**, sin cambios, y **VIVE VLANC**, con la
+marca, una pestaña por diapositiva y la herramienta Presentation (vista en vivo de los borradores). Ver
+[SANITY.md](SANITY.md#los-dos-espacios-de-trabajo-del-studio).
+
+**Por qué sin stega.** El «pincho y edito» mete caracteres invisibles en los textos, y la web los mide para
+encajarlos (Trabajos Contemplados, letra pequeña, Servicios Premium) y los usa en enlaces, vídeos y teléfonos.
+Jose no lo necesita, así que no se corre ese riesgo.
+
+**Consecuencias.**
+- La web carga `sanity/live.tsx` solo dentro del iframe del Studio, aparte del paquete principal.
+- Las pestañas van por encima del esquema (`vive/pestanas.ts` del Studio): el esquema sigue idéntico en los dos
+  repos, sin migración. Un campo de primer nivel nuevo hay que añadirlo también allí.
+- Con varios espacios, Sanity exige una dirección para cada uno: el Clásico pasa de `/` a `/clasico`. Los enlaces
+  antiguos a una propuesta concreta dejan de valer; la raíz sigue llevando al Clásico.
+- No volver a proponer el «pincho y edito» salvo que Jose lo pida.
+
+---
+
 <a id="d11"></a>
 ## D11 · Método común en los dos repos, y el esquema idéntico se comprueba
 **2026-12-04 · cerrada**

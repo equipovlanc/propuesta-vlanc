@@ -18,6 +18,16 @@ está dentro de un objeto que se proyecta campo a campo (los `logos`, por ejempl
 Si no hay slug o no existe la propuesta, [StudioLanding.tsx](../components/StudioLanding.tsx)
 cae sobre la última propuesta creada.
 
+La consulta vive en la constante `PROPOSAL_QUERY` de App.tsx y la usan dos caminos:
+
+- **Normal** (cualquier visitante): `sanityClient.fetch`, solo lo publicado.
+- **Dentro del Studio** (Vista en vivo del espacio VIVE VLANC, herramienta Presentation): si la web
+  está dentro de un iframe, App monta además [sanity/live.tsx](../sanity/live.tsx), cargado con
+  `React.lazy` para que no pese en la web normal. El Studio le envía por postMessage el resultado
+  de la misma consulta con los **borradores**, y lo reenvía con cada cambio; App lo pone en
+  `proposalData` y todo se recalcula como si hubiera llegado de la carga normal. Sin stega
+  ([D12](DECISIONES.md#d12)): los textos llegan limpios y las medidas de los splitters no cambian.
+
 ## Modelo de diapositivas
 
 No hay scroll real. `App.tsx` construye un array `sections` y muestra **una sola**
