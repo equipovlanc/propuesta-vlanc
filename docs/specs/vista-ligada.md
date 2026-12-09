@@ -100,5 +100,6 @@ diapositiva […] deberia ser algo parecido al estado final que se imprime».
 - [x] Probado en local: en «All fields», bajando con la rueda la web recorre portada → … → contacto; la web hacia
       atrás baja el formulario hasta Pago sin salir de «All fields»; en Trabajos, fase 1 → 2 baja a la fila de la
       fase 2; capturas de Misión, El Proceso, Inversión y Contacto completas.
-- [ ] Probado en producción.
+- [x] Probado en producción (Studio publicado, `nombre-nombre`): las mismas pruebas, con la rueda de 100 px pasando
+      por las fases 1, 3, 4 y 5 (las filas miden ~60 px: una muesca puede saltarse una).
 - [ ] Jose lo ha probado y dado por bueno.
