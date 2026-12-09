@@ -22,7 +22,8 @@ import SectionSlide from './components/SectionSlide';
 import StudioLanding from './components/StudioLanding';
 import CustomCursor from './components/CustomCursor';
 import sanityClient from './sanity/client';
-// Vista en vivo del Studio: solo dentro de un iframe (Presentation), y cargada aparte para no pesar en la web.
+import { PROPOSAL_QUERY } from './sanity/consulta';
+// Vista del Studio (D13): solo dentro de un iframe, y cargada aparte para no pesar en la web.
 const VistaEnVivo = lazy(() => import('./sanity/live'));
 const enStudio = typeof window !== 'undefined' && window.self !== window.top;
 import { ScrollContext } from './context/ScrollContext';
@@ -62,46 +63,6 @@ const faseTieneBotones = (fase: any): boolean => Boolean(
 
 const esInversion = (id?: string) => id === 'investment' || Boolean(id && id.startsWith('investment-'));
 
-// Consulta de la propuesta. La usan la carga normal y la vista en vivo del Studio (sanity/live.tsx).
-const PROPOSAL_QUERY = `*[_type == "proposal" && slug.current == $slug][0]{
-  ...,
-  "hero": hero{..., "bgVideo": bgVideo.asset->url},
-  "logos": logos{
-    "smallLogo": smallLogo.asset->url, 
-    "mainLogo": mainLogo.asset->url, 
-    "finalLogo": finalLogo.asset->url,
-    "finalLogoVideo": finalLogoVideo.asset->url
-  },
-  "index": index{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-  "situation": situation{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-  "mission": mission{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
-  "team": team{..., "members": members[]{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}}},
-  "testimonials": testimonials{..., "items": items[]{..., "img": {"src": img.asset->url, "opacity": img.overlayOpacity}}},
-  "scopeIntro": scopeIntro{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
-  "scopePhases": scopePhases{..., phases[]{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url}},
-  "specialOffers": specialOffers{
-    ..., 
-    conditionalOffer,
-    launchOffer,
-    "callToAction": callToAction{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-    "popupVideo": popupVideo.asset->url,
-    "overlayLogo": overlayLogo.asset->url
-  },
-  "payment": payment{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}},
-  "dividerSlide": dividerSlide{..., "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, "video": video.asset->url},
-  "guarantees": guarantees{..., "items": items[]{..., isActive, "icon": icon.asset->url}},
-  "premiumServices": premiumServices{..., services[]{..., isActive, extraNote, showExtraNote, "image": {"src": image.asset->url, "opacity": image.overlayOpacity}}},
-  "contact": contact{
-    ..., 
-    "image": {"src": image.asset->url, "opacity": image.overlayOpacity}, 
-    "phone": phone{
-        ...,
-        "landline": landline{..., "icon": icon.asset->url},
-        "mobile": mobile{..., "icon": icon.asset->url}
-    },
-    "rrss": rrss[]{..., "icon": icon.asset->url}
-  }
-}`;
 
 const App: React.FC = () => {
   const [proposalData, setProposalData] = useState<any>(null);
@@ -138,16 +99,26 @@ const App: React.FC = () => {
     setSlug(window.location.pathname.substring(1));
   }, []);
 
+  // Vista del Studio (D13): si ya llegaron datos del Studio, y a qué diapositiva pide ir.
+  const datosDelStudio = useRef(false);
+  const [destinoStudio, setDestinoStudio] = useState<string | null>(null);
+  // Cuántas veces ha movido alguien la web (navigate). El Studio solo cambia la pestaña del formulario
+  // cuando la web se ha movido por esto, no cuando el borrador quita o añade diapositivas.
+  const [navegaciones, setNavegaciones] = useState(0);
+
   // Fetch Data
   useEffect(() => {
     const fetchProposalData = async () => {
       if (!slug) return;
       try {
         const data = await sanityClient.fetch(PROPOSAL_QUERY, { slug });
+        // Dentro del Studio puede haber llegado ya el borrador: lo publicado no lo pisa.
+        if (datosDelStudio.current) return;
         if (!data) setError("No se ha encontrado la propuesta solicitada.");
         else setProposalData(data);
       } catch (err) {
         console.error(err);
+        if (datosDelStudio.current) return;
         setError("Error de conexión.");
       } finally {
         setLoading(false);
@@ -201,6 +172,7 @@ const App: React.FC = () => {
 
     setDirection(isMovingForward ? 1 : -1);
     setCurrentIndex(newIndex);
+    setNavegaciones(n => n + 1);
 
     // Recuperamos el ID de la sección actual para marcar como completada
     const currentSection = sectionsRef.current[currentIndex];
@@ -490,6 +462,36 @@ const App: React.FC = () => {
   const sectionsRef = useRef(sections);
   sectionsRef.current = sections;
 
+  // Dentro del Studio, si el borrador quita o añade diapositivas antes de la actual, la web se queda en la
+  // MISMA diapositiva (por su id), en vez de en la misma posición. Fuera del Studio no se toca nada.
+  const clavePaginas = sections.map((s: any) => s.id).join('|');
+  const paginaAnterior = useRef<{ clave: string; id: string | null }>({ clave: '', id: null });
+  useEffect(() => {
+    if (!enStudio) return;
+    const ids = clavePaginas ? clavePaginas.split('|') : [];
+    const antes = paginaAnterior.current;
+    if (antes.clave && antes.clave !== clavePaginas && antes.id) {
+      const i = ids.indexOf(antes.id);
+      if (i !== -1 && i !== currentIndex) {
+        paginaAnterior.current = { clave: clavePaginas, id: antes.id };
+        setCurrentIndex(i);
+        return;
+      }
+    }
+    paginaAnterior.current = { clave: clavePaginas, id: ids[currentIndex] ?? null };
+  }, [clavePaginas, currentIndex]);
+
+  // El Studio pidió ir a una diapositiva. Si hay una animación o un popup abierto, se espera a que acabe
+  // y se reintenta; si la diapositiva no existe (sección oculta) o ya se está en ella, no se hace nada.
+  useEffect(() => {
+    if (!destinoStudio || isAnimating || isNavigationBlocked) return;
+    const i = sectionsRef.current.findIndex((s: any) => s.id === destinoStudio);
+    setDestinoStudio(null);
+    if (i !== -1 && i !== currentIndex) navigate(i);
+    // navigate cambia en cada render; aquí solo importa cuándo se puede saltar
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [destinoStudio, isAnimating, isNavigationBlocked, sections.length]);
+
 
   // Event Listeners
   useEffect(() => {
@@ -675,17 +677,22 @@ const App: React.FC = () => {
   if (!slug) return (
     <>
       {/* En el Studio, también la portada se conecta: si no, «Unable to connect» */}
-      {enStudio && <Suspense fallback={null}><VistaEnVivo query={PROPOSAL_QUERY} slug="" onData={() => {}} /></Suspense>}
       <CustomCursor />
       <div id="app-container" style={{ width: '1920px', height: '1080px', position: 'relative', overflow: 'hidden' }}>
         <StudioLanding />
       </div>
     </>
   );
-  // Dentro del Studio (Presentation), los borradores llegan en vivo y sustituyen a lo cargado.
+  // Dentro del Studio, el borrador llega en vivo y sustituye a lo cargado; la web y el formulario se siguen.
   const vistaEnVivo = enStudio && slug ? (
     <Suspense fallback={null}>
-      <VistaEnVivo query={PROPOSAL_QUERY} slug={slug} onData={(d) => { setProposalData(d); setError(null); setLoading(false); }} />
+      <VistaEnVivo
+        diapositiva={sections[currentIndex]?.id ?? null}
+        navegaciones={navegaciones}
+        ids={sections.map((s: any) => s.id)}
+        onData={(d) => { datosDelStudio.current = true; setProposalData(d); setError(null); setLoading(false); }}
+        onIr={setDestinoStudio}
+      />
     </Suspense>
   ) : null;
 

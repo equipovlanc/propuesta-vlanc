@@ -111,6 +111,31 @@ producción.
 
 ---
 
+<a id="d13"></a>
+## D13 · En VIVE VLANC, vista propia a la derecha del formulario, ligada diapositiva a diapositiva
+**2026-12-09 · cerrada**
+
+Jose: «me pareceria que el indice de campos estuviera mas ligado a la pagina concreta, es decir, si cambio de
+diapositiva en la ventana de vista en la de formularios voy al primer punto de esta y viceversa, conforme voy
+avanzando en el formulario va cambiando y bajando la web» y «puede estar lo que es la visualizacion de la web a
+la derecha del todo y el frmulario en medio». Aprobó la especificación con «aprobada»
+([specs/vista-ligada.md](specs/vista-ligada.md)).
+
+**Qué.** En el espacio VIVE VLANC, las columnas son lista | formulario | web, dentro de «Propuestas». La web y el
+formulario se siguen en los dos sentidos, por sección y por elemento (fase, fase de inversión, servicio premium).
+Sustituye a la «Vista en vivo» de Presentation de D12. El Clásico no cambia.
+
+**Por qué.** Presentation tiene un orden de columnas fijo y no sabe en qué diapositiva está la web. Con una vista
+propia, los dos lados son código nuestro y hablan por `postMessage`.
+
+**Consecuencias.**
+- La consulta de la web vive en `sanity/consulta.ts` y se copia al Studio como el esquema; la comprobación exige
+  que sean idénticas.
+- La tabla diapositiva → pestaña está en el Studio. Si cambian los ids de diapositiva en `App.tsx` o las pestañas,
+  hay que actualizarla.
+
+---
+
 <a id="d12"></a>
 ## D12 · Studio con dos espacios: Clásico y VIVE VLANC con vista en vivo, sin «pincho y edito»
 **2026-12-09 · cerrada**

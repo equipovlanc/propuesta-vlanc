@@ -1,15 +1,16 @@
-"""¿El esquema de Sanity es idéntico en los dos repos del proyecto? Lo usa scripts/comprobar.py (PROPIAS).
+"""¿El esquema de Sanity (y la consulta) son idénticos en los dos repos? Lo usa scripts/comprobar.py (PROPIAS).
 
     python scripts/esquema_igual.py
 
 El mismo fichero vive en los dos repos y detecta en cuál está:
   - web (propuesta-vlanc):           sanity/proposal.schema.ts  y  sanity/migrations/*.ts
   - Studio (propuestas-vlanc-sanity): schemaTypes/proposal.schema.ts  y  migrations/*.ts
+  - la consulta de la propuesta: sanity/consulta.ts (web)  =  vive/consulta.ts (Studio, la usa su Vista; D13)
 
 El otro repo se busca en la variable OTRO_REPO o, si no está, en la carpeta hermana (las dos viven en
 C:\\Users\\jgont\\VLANC\\WEB\\). Se comparan sin tener en cuenta los finales de línea (CRLF/LF).
 
-  - Esquema distinto o el otro repo no está: sale con 1 (rojo).
+  - Esquema o consulta distintos, o el otro repo no está: sale con 1 (rojo).
   - Una migración .ts de la web que falta o difiere en el Studio: solo «aviso:» (son opcionales, D9).
   - En la CI del Studio, sin OTRO_REPO: se salta con aviso. La CI de la web sí compara (contra el main del
     Studio); así, al cambiar el esquema, se sube primero el Studio y después la web, y ninguna CI queda en rojo.
@@ -69,13 +70,25 @@ def main():
         print("  Si el cambio es de la web, cópialo al Studio (y súbelo primero); si alguien editó el Studio, ese manda.")
         return 1
 
+    con_web, con_studio = web / "sanity" / "consulta.ts", studio / "vive" / "consulta.ts"
+    for f in (con_web, con_studio):
+        if not f.is_file():
+            print(f"falta {f}")
+            return 1
+    if texto(con_web) != texto(con_studio):
+        print("CONSULTA DISTINTA entre los dos repos:")
+        print(f"  web:    {con_web}")
+        print(f"  Studio: {con_studio}")
+        print("  Se edita en la web y se copia al Studio (y se sube primero el Studio).")
+        return 1
+
     for m in sorted(mig_web.glob("*.ts")):
         destino = mig_studio / m.name
         if not destino.is_file():
             print(f"aviso: migración sin copiar al Studio: {m.name}")
         elif texto(m) != texto(destino):
             print(f"aviso: migración distinta en el Studio: {m.name}")
-    print("esquema idéntico en los dos repos")
+    print("esquema y consulta idénticos en los dos repos")
     return 0
 
 
