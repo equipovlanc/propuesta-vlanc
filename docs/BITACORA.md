@@ -10,6 +10,8 @@ Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
 - **Hecho:** segundo espacio del Studio (VIVE VLANC: marca, pestañas por diapositiva y Vista en vivo); el Clásico
   pasa a `/clasico`. En la web, `sanity/live.tsx` (web `3a3849f`, Studio `153e688` y `5d17417`, publicado).
   Comprobado en local y en producción. Ver CHANGELOG y D12.
+- **Corrección:** Jose vio «Unable to connect» al abrir la Vista en vivo directamente: la portada se conecta y hay
+  lista de propuestas a la izquierda (Studio `5d3b755`).
 - **Siguiente:** que Jose lo pruebe y lo dé por bueno.
 
 ## 2026-12-04 · Método común en los dos repos

@@ -8,6 +8,21 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-09 · Vista en vivo: ya no sale «Unable to connect» al abrirla directamente
+**[web]** · **[Studio desplegado]** · Studio: `5d3b755` (subido y publicado)
+
+Al abrir la pestaña «Vista en vivo» sin haber entrado antes en una propuesta, la vista previa cargaba la portada de
+la web, que no se conectaba al Studio: se quedaba en «Loading.» y acababa en «Unable to connect».
+
+- **Web** (`sanity/live.tsx`): dentro del Studio, también la portada se conecta. Cuando el Studio pide otra
+  propuesta, la web carga su dirección.
+- **Studio** (`vive/lista.tsx`): lista de propuestas a la izquierda de la Vista en vivo. Al pulsar una, se abre en
+  el centro y su formulario a la derecha. `@sanity/ui` pasa a dependencia directa (la misma versión que ya usaba
+  Sanity).
+- **Jose, en el Studio:** nada. Recargar la página del Studio.
+
+---
+
 ## 2026-12-09 · Studio con dos espacios: Clásico y VIVE VLANC con vista en vivo
 **[web]** · **[Studio desplegado]** · Studio: `153e688`, `5d17417` (subidos y publicados) · Decisión: [D12](docs/DECISIONES.md#d12)
 

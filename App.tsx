@@ -674,6 +674,8 @@ const App: React.FC = () => {
   // Renders
   if (!slug) return (
     <>
+      {/* En el Studio, también la portada se conecta: si no, «Unable to connect» */}
+      {enStudio && <Suspense fallback={null}><VistaEnVivo query={PROPOSAL_QUERY} slug="" onData={() => {}} /></Suspense>}
       <CustomCursor />
       <div id="app-container" style={{ width: '1920px', height: '1080px', position: 'relative', overflow: 'hidden' }}>
         <StudioLanding />

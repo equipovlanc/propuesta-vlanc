@@ -12,30 +12,54 @@ import sanityClient from './client';
 
 const { useQuery, useLiveMode } = createQueryStore({ client: sanityClient, ssr: false });
 
-export default function VistaEnVivo({ query, slug, onData }: {
-  query: string;
-  slug: string;
-  onData: (data: any) => void;
-}) {
+// Los datos de la propuesta abierta, con los borradores, en vivo.
+function DatosEnVivo({ query, slug, onData }: { query: string; slug: string; onData: (data: any) => void }) {
   useLiveMode({});
   const { data } = useQuery<any>(query, { slug });
-
-  // Presentation exige además el canal de edición visual: sin él tapa la vista con «Unable to connect».
-  // Sin stega no hay nada que señalar, así que no aparece ningún «pincho y edito».
-  // Import dinámico: va en su propio fichero y solo se descarga dentro del Studio.
-  useEffect(() => {
-    let desactivar: (() => void) | undefined;
-    let cancelado = false;
-    import('@sanity/visual-editing').then(({ enableVisualEditing }) => {
-      if (!cancelado) desactivar = enableVisualEditing();
-    });
-    return () => { cancelado = true; desactivar?.(); };
-  }, []);
-
   useEffect(() => {
     if (data) onData(data);
     // onData cambia en cada render de App; solo importa cuándo llegan datos nuevos
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
   return null;
+}
+
+// slug vacío = la portada de acceso: no hay datos que pedir, pero el canal con el Studio tiene que
+// abrirse igual, o Presentation se queda en «Loading.» y acaba en «Unable to connect».
+export default function VistaEnVivo({ query, slug, onData }: {
+  query: string;
+  slug: string;
+  onData: (data: any) => void;
+}) {
+  // Canal de edición visual: Presentation lo exige para conectar. Sin stega no hay nada que señalar,
+  // así que no aparece ningún «pincho y edito». Import dinámico: solo se descarga dentro del Studio.
+  // `history`: cuando el Studio pide abrir otra propuesta (lista de la izquierda), la web carga esa
+  // dirección entera, porque el slug se lee al arrancar.
+  useEffect(() => {
+    let desactivar: (() => void) | undefined;
+    let cancelado = false;
+    import('@sanity/visual-editing').then(({ enableVisualEditing }) => {
+      if (cancelado) return;
+      desactivar = enableVisualEditing({
+        history: {
+          subscribe: (navigate) => {
+            navigate({ type: 'replace', url: window.location.pathname + window.location.search });
+            return () => {};
+          },
+          update: (u) => {
+            if (u.type === 'pop') window.history.back();
+            else {
+              // Solo cuenta la ruta (/<slug>): los parámetros que añade el Studio no cambian de propuesta,
+              // y compararlos provocaría recargas en bucle.
+              const destino = new URL(u.url, window.location.href);
+              if (destino.pathname !== window.location.pathname) window.location.assign(destino.pathname);
+            }
+          },
+        },
+      });
+    });
+    return () => { cancelado = true; desactivar?.(); };
+  }, []);
+
+  return slug ? <DatosEnVivo query={query} slug={slug} onData={onData} /> : null;
 }

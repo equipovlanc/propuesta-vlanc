@@ -21,6 +21,9 @@ Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y datas
 - **Vista en vivo** es la herramienta Presentation: la propuesta real (la web de Vercel) al lado del formulario,
   actualizada con los **borradores** mientras se escribe, antes de publicar. La web recibe los datos por
   postMessage desde el Studio, sin token ([../sanity/live.tsx](../sanity/live.tsx)).
+- A la izquierda de la Vista en vivo hay una **lista de propuestas** (`vive/lista.tsx` del Studio): se puede abrir
+  la pestaña directamente y elegir allí. La portada de la web también se conecta al Studio: sin eso, Presentation
+  se quedaba en «Loading.» y acababa en «Unable to connect».
 - **Sin «pincho y edito»** (stega), decisión de Jose: ver [D12](DECISIONES.md#d12). El interruptor «Edit» que
   enseña Presentation no hace nada.
 - Las pestañas son `vive/pestanas.ts` del Studio, puestas **por encima** del esquema: `proposal.schema.ts` no
