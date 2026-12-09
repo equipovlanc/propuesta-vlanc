@@ -35,6 +35,12 @@ falla si difieren ([D13](DECISIONES.md#d13)). La usan dos caminos:
   con la lista de ids y si la ha movido alguien) y obedece `vlanc:ir {id}`. El Studio traduce ids a
   pestañas en `vive/secciones.ts`: si cambian los ids de diapositiva, hay que revisar esa tabla.
   Al quitar o añadir diapositivas desde el borrador, App conserva la diapositiva por id.
+- **Estado final en la Vista:** con `?vista=studio` (lo pone el Studio en la dirección del iframe) y solo dentro de
+  un iframe, App pinta la diapositiva actual como en la impresión (`estadoFinal`: `step: 99`, `isPrintMode`,
+  `isSectionCompleted`), apaga las animaciones de framer-motion (`MotionGlobalConfig.skipAnimations`), trata todas
+  las secciones como completadas (la rueda no consume pasos internos) y los saltos que pide el Studio no esperan
+  al bloqueo de animación. Al añadir una animación o un paso nuevo, que respete `isPrintMode`: así sale bien
+  impresa y en la Vista.
 
 ## Modelo de diapositivas
 

@@ -25,12 +25,14 @@ formulario en medio y la Vista de la web a la derecha, ligados diapositiva a dia
 - ✅ Método común en los dos repos: ROADMAP, BITÁCORA, comprobación con esquema idéntico y CI (2026-12-04).
 - ✅ Studio VIVE VLANC: marca, pestañas en el orden de la web y vista en vivo, junto al Clásico (2026-12-09).
 - 🔄 Vista propia a la derecha del formulario, ligada diapositiva a diapositiva (hecha y probada en producción el
-  2026-12-09; falta que Jose la dé por buena).
+  2026-12-09, con los ajustes de su primera prueba: desplazamiento en «All fields» y estado final; falta que Jose
+  la dé por buena).
 
 ## Siguiente paso
 
 Vista ligada ([D13](DECISIONES.md#d13), spec `docs/specs/vista-ligada.md`) construida, publicada y probada en
-producción. Falta que Jose la pruebe; con su visto bueno, se marca ✅ y la última casilla de la spec.
+producción, con los ajustes de la primera prueba de Jose (desplazamiento en «All fields» y diapositivas en su
+estado final). Falta que Jose la pruebe; con su visto bueno, se marca ✅ y las casillas que quedan de la spec.
 
 ## Por decidir
 

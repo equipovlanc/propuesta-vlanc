@@ -8,6 +8,24 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-09 · Vista: el formulario la mueve al desplazarse y las diapositivas salen en su estado final
+**[web]** · **[Studio desplegado]** · Studio: `5044afc` (subido y publicado) · Decisión: [D13](docs/DECISIONES.md#d13) · Spec: [vista-ligada](docs/specs/vista-ligada.md) (ajustes)
+
+Ajustes que pidió Jose tras probar la Vista ligada:
+- **Desplazar el formulario mueve la web**, también en «All fields»: va a la diapositiva de la parte que se está
+  leyendo, contando también las filas de las fases, fases de inversión y servicios premium, y la letra pequeña.
+- **La web baja el formulario hasta su parte:** al pasar de la fase 2 a la 3 en la Vista, el formulario baja a la
+  fila de la fase 3. En «All fields» no cambia de pestaña: solo baja.
+- **En la Vista, cada diapositiva sale en su estado final**, como al imprimir: sin animaciones de entrada ni pasos
+  internos. La rueda en la Vista pasa de diapositiva en diapositiva. Lo activa `?vista=studio`, que el Studio pone en
+  la dirección de la Vista; fuera de ella la web se ve exactamente igual que antes.
+- **Studio:** `vive/ligado.tsx` (desplazamiento y bajada hasta la parte); la tabla de pestañas pasa de
+  `vive/pestanas.ts` a `vive/secciones.ts`; `vive/vista.tsx` añade `?vista=studio`.
+- **Web** (`App.tsx`): modo de estado final solo con `?vista=studio` dentro de un iframe.
+- **Jose, en el Studio:** nada. Recargar la página del Studio.
+
+---
+
 ## 2026-12-09 · Vista propia a la derecha del formulario, ligada diapositiva a diapositiva
 **[web]** · **[Studio desplegado]** · Web: `ebff31b` · Studio: `b4c1d21` (subido y publicado) · Decisión: [D13](docs/DECISIONES.md#d13) · Spec: [vista-ligada](docs/specs/vista-ligada.md)
 

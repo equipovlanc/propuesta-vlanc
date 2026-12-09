@@ -21,9 +21,17 @@ Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y datas
 - **Tres columnas** ([D13](DECISIONES.md#d13), spec [vista-ligada](specs/vista-ligada.md)): Propuestas → elegir
   una → su formulario en medio y la **Vista** (la web real de Vercel) a la derecha, que se abre sola. La Vista se
   actualiza mientras se escribe (en ~0,5 s), con lo que aún no se ha guardado, antes de publicar.
-- **Ligadas en los dos sentidos:** pasar de diapositiva en la Vista pone el formulario en la pestaña de esa sección
-  (arriba del todo); cambiar de pestaña lleva la web a la primera diapositiva de la sección; abrir o pinchar dentro
-  de una fase, una fase de inversión o un servicio premium lleva la web a esa diapositiva.
+- **Ligadas en los dos sentidos:**
+  - Pasar de diapositiva en la Vista pone el formulario en la pestaña de esa sección y lo baja hasta su parte (la
+    fila de la fase, de la fase de inversión o del servicio premium). En «All fields» no cambia de pestaña: solo baja.
+  - Cambiar de pestaña lleva la web a la primera diapositiva de la sección.
+  - Desplazar el formulario (rueda, teclado, barra), también en «All fields», lleva la web a la diapositiva de lo que
+    se está leyendo (la parte que cruza una línea cerca de arriba del panel). Los saltos del propio enlace no cuentan.
+  - Abrir o pinchar dentro de una fase, una fase de inversión o un servicio premium lleva la web a esa diapositiva.
+- **En la Vista, cada diapositiva sale en su estado final**, como al imprimir: sin animaciones de entrada ni pasos
+  internos (Misión, El Proceso, Inversión, Ofertas, Pago, Divisoria y Contacto aparecen ya completas). La rueda en la
+  Vista pasa de diapositiva en diapositiva. Lo activa `?vista=studio` en la dirección que abre la Vista; fuera de
+  ella la web se ve como siempre.
 - Cómo está hecho, en el Studio: `vive/vista.tsx` (la Vista: evalúa la consulta con groq-js sobre el documento y se
   la manda a la web por postMessage, sin token), `vive/ligado.tsx` (envuelve el formulario: abre la Vista y lo liga),
   `vive/enlace.ts` (canal entre los dos paneles), `vive/secciones.ts` (qué diapositiva es de qué pestaña) y
@@ -34,9 +42,9 @@ Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y datas
 - La Vista se puede cerrar (la ✕ de su panel); no vuelve a abrirse hasta abrir otra propuesta.
 - **Sin «pincho y edito»** (stega), decisión de Jose: ver [D12](DECISIONES.md#d12). La antigua «Vista en vivo»
   (herramienta Presentation) se quitó con D13.
-- Las pestañas son `vive/pestanas.ts` del Studio, puestas **por encima** del esquema: `proposal.schema.ts` no
-  cambia. **Al añadir un campo de primer nivel al esquema, añádelo también a `PESTANAS`**; si no, solo sale en
-  «All fields».
+- Las pestañas las pone `vive/pestanas.ts` del Studio **por encima** del esquema: `proposal.schema.ts` no cambia.
+  Su tabla, `PESTANAS`, está en `vive/secciones.ts`. **Al añadir un campo de primer nivel al esquema, añádelo
+  también a `PESTANAS`**; si no, solo sale en «All fields» y el desplazamiento no lo conoce.
 - Lo demás del espacio VIVE VLANC está también en `vive/`: el tema (colores de la web) y el logo.
 - Probar en local: web con `npm run dev` (puerto 3000) y Studio con
   `SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 npm run dev` (puerto 3333). Hace falta añadir antes los dos

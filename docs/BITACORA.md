@@ -15,6 +15,8 @@ Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
 - **Vista ligada (D13):** Jose pidió la vista a la derecha y ligada al formulario. Spec aprobada y construida: vista
   propia en lugar de Presentation, consulta compartida (web `ebff31b`, Studio `b4c1d21`, publicado). Probado en local
   y en producción. Ver CHANGELOG.
+- **Ajustes tras la prueba de Jose:** el desplazamiento del formulario mueve la Vista (también en «All fields»), la
+  web baja el formulario hasta su parte y la Vista enseña cada diapositiva en su estado final (Studio `5044afc`).
 - **Siguiente:** que Jose lo pruebe y lo dé por bueno.
 
 ## 2026-12-04 · Método común en los dos repos

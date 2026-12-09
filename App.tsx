@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, Suspense, lazy } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionGlobalConfig } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import IndexSection from './components/IndexSection';
@@ -26,6 +26,15 @@ import { PROPOSAL_QUERY } from './sanity/consulta';
 // Vista del Studio (D13): solo dentro de un iframe, y cargada aparte para no pesar en la web.
 const VistaEnVivo = lazy(() => import('./sanity/live'));
 const enStudio = typeof window !== 'undefined' && window.self !== window.top;
+// En la Vista del Studio cada diapositiva se ve en su ESTADO FINAL, como al imprimir: sin animaciones de
+// entrada ni pasos internos. Así se revisa el contenido entero de un vistazo (D13). La Vista del Studio
+// abre la web con `?vista=studio`; si alguien incrustara la propuesta en otra página, se vería como siempre.
+const vistaFinal = enStudio && new URLSearchParams(window.location.search).get('vista') === 'studio';
+if (vistaFinal) MotionGlobalConfig.skipAnimations = true;
+const estadoFinal = (comp: React.ReactNode) =>
+  React.isValidElement(comp)
+    ? React.cloneElement(comp, { step: 99, isPrintMode: true, isSectionCompleted: true } as any)
+    : comp;
 import { ScrollContext } from './context/ScrollContext';
 import { calculateFinePrintSlides } from './utils/finePrintSplitter';
 import { calculateScopePhaseLayout, type ScopePhaseLayout } from './utils/scopePhasesSplitter';
@@ -161,10 +170,11 @@ const App: React.FC = () => {
   }, [proposalData]);
 
   // Navigation Logic defined BEFORE sections to be used in closure
-  const navigate = (newIndex: number) => {
+  // `forzar`: lo pide la Vista del Studio, donde no hay animación que esperar.
+  const navigate = (newIndex: number, forzar = false) => {
     if (newIndex < 0) return;
     if (newIndex === currentIndex) return;
-    if (isAnimating) return;
+    if (isAnimating && !forzar) return;
     if (isNavigationBlocked) return; // Bloqueo si hay modal abierto
 
     const isMovingForward = newIndex > currentIndex;
@@ -225,7 +235,7 @@ const App: React.FC = () => {
     }
 
     setIsAnimating(true);
-    setTimeout(() => setIsAnimating(false), 1000);
+    setTimeout(() => setIsAnimating(false), vistaFinal ? 400 : 1000);
   };
 
   // Sync index to URL hash
@@ -484,10 +494,11 @@ const App: React.FC = () => {
   // El Studio pidió ir a una diapositiva. Si hay una animación o un popup abierto, se espera a que acabe
   // y se reintenta; si la diapositiva no existe (sección oculta) o ya se está en ella, no se hace nada.
   useEffect(() => {
-    if (!destinoStudio || isAnimating || isNavigationBlocked) return;
+    // En la Vista en estado final no hay animación: se salta enseguida, aunque se esté «animando».
+    if (!destinoStudio || (isAnimating && !vistaFinal) || isNavigationBlocked) return;
     const i = sectionsRef.current.findIndex((s: any) => s.id === destinoStudio);
     setDestinoStudio(null);
-    if (i !== -1 && i !== currentIndex) navigate(i);
+    if (i !== -1 && i !== currentIndex) navigate(i, vistaFinal);
     // navigate cambia en cada render; aquí solo importa cuándo se puede saltar
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [destinoStudio, isAnimating, isNavigationBlocked, sections.length]);
@@ -504,7 +515,7 @@ const App: React.FC = () => {
 
       wheelTimeout.current = window.setTimeout(() => {
         const activeSection = sections[currentIndex];
-        const isCompleted = completedSections.has(activeSection.id);
+        const isCompleted = vistaFinal || completedSections.has(activeSection.id);
 
         if (activeSection.id === 'mission' && !isCompleted) {
           if (e.deltaY > 0) {
@@ -571,7 +582,7 @@ const App: React.FC = () => {
       if (isNavigationBlocked) return; // Bloquear teclado también
 
       const activeSection = sections[currentIndex];
-      const isCompleted = completedSections.has(activeSection.id);
+      const isCompleted = vistaFinal || completedSections.has(activeSection.id);
 
       const handleStep = (maxSteps: number) => {
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
@@ -609,7 +620,7 @@ const App: React.FC = () => {
       if (Math.abs(deltaY) < 50) return; // mínimo 50px para considerar swipe
 
       const activeSection = sections[currentIndex];
-      const isCompleted = completedSections.has(activeSection.id);
+      const isCompleted = vistaFinal || completedSections.has(activeSection.id);
 
       const tryStep = (maxSteps: number): boolean => {
         if (deltaY > 0) { if (internalStep < maxSteps) { setInternalStep(prev => prev + 1); return true; } }
@@ -739,7 +750,7 @@ const App: React.FC = () => {
         <div className="relative w-full h-full perspective-[1000px]">
           <AnimatePresence initial={true} custom={direction} mode="popLayout">
             <SectionSlide key={currentIndex} id={activeSection.id} direction={direction}>
-              {activeSection.comp}
+              {vistaFinal ? estadoFinal(activeSection.comp) : activeSection.comp}
             </SectionSlide>
           </AnimatePresence>
         </div>

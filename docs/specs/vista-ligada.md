@@ -84,3 +84,21 @@ Una sesión de trabajo, pruebas incluidas. Si se pasa, se para y se vuelve a dar
 - [x] Probado en producción, dentro del Studio publicado.
 - [x] Revisión sin hallazgos de corrección abiertos.
 - [ ] Jose lo ha probado y dado por bueno.
+
+## Ajustes tras la primera prueba de Jose (2026-12-09)
+
+Jose: «en el modo all fields las paginas no van cambiando al ir hacia abajo, y otra cosa las paginas en el visor han
+de mostrarse en su estado final de aparicion, es decir ya en el ultimo punto antes de cambiar hacia la siguiente
+diapositiva […] deberia ser algo parecido al estado final que se imprime».
+
+- **Desplazar el formulario mueve la web**, también en «All fields»: va a la diapositiva de la parte que cruza una
+  línea cerca de arriba del panel (campos de primer nivel, filas de fases, fases de inversión y servicios premium, y la letra
+  pequeña). Solo cuenta el desplazamiento que hace la persona; los saltos del enlace se marcan para no rebotar,
+  y mientras la persona desplaza el formulario, este no se mueve solo (revisión: dos hallazgos, arreglados).
+- **La web mueve el formulario hasta la parte**, no solo a la pestaña; en «All fields» no cambia de pestaña.
+- **Estado final en la Vista** (`?vista=studio`): como la impresión, sin animaciones ni pasos internos.
+- [x] Probado en local: en «All fields», bajando con la rueda la web recorre portada → … → contacto; la web hacia
+      atrás baja el formulario hasta Pago sin salir de «All fields»; en Trabajos, fase 1 → 2 baja a la fila de la
+      fase 2; capturas de Misión, El Proceso, Inversión y Contacto completas.
+- [ ] Probado en producción.
+- [ ] Jose lo ha probado y dado por bueno.
