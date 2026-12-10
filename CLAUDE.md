@@ -82,6 +82,9 @@ Romper uno de estos no da error, solo hace que la web mienta.
   defecto de cada fase, y `selectedGuarantee` es un número. Reordenarlas cambia qué popup abre cada botón.
 - **El popup de la oferta de lanzamiento usa `premiumServices.services[1]`**, índice fijo sobre el array
   SIN filtrar. Desactivar un servicio no lo mueve; reordenarlos sí.
+- **Las clases de Tailwind con prefijo de tamaño (`sm:`, `md:`, `lg:`, `xl:`) dentro de una diapositiva hay que
+  forzarlas en `index.html`** (bloque «FORZAR LAYOUT DESKTOP»): miran el ancho real de la ventana y, sin eso, la
+  diapositiva se descoloca en ventanas estrechas y en la Vista del Studio.
 - **Las fases copiadas de otra propuesta arrastran su `selectedGuarantee`**, que apuntará a la garantía
   que ocupe esa posición en el destino.
 
