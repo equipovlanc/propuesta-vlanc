@@ -3,7 +3,7 @@
 Lo primero que se lee al abrir sesión y lo último que se actualiza al cerrarla. El detalle de cada cambio está
 en `CHANGELOG.md`; las decisiones, en `docs/DECISIONES.md`.
 
-Última actualización: 2026-12-09.
+Última actualización: 2026-12-10.
 
 Cada fase y cada tarea lleva su marca al principio de la línea o del título: ✅ hecho, 🔄 en marcha, ⏳ por hacer
 (la pestaña «Plan» del panel las lee, con «Siguiente paso», «Pendiente de Jose» y «Por decidir»).
@@ -32,7 +32,8 @@ formulario en medio y la Vista de la web a la derecha, ligados diapositiva a dia
 
 Vista ligada ([D13](DECISIONES.md#d13), spec `docs/specs/vista-ligada.md`) construida, publicada y probada en
 producción, con los ajustes de la primera prueba de Jose (desplazamiento en «All fields» y diapositivas en su
-estado final). Falta que Jose la pruebe; con su visto bueno, se marca ✅ y las casillas que quedan de la spec.
+estado final) y el arreglo de las diapositivas que se descolocaban en paneles estrechos (2026-12-10). Falta que
+Jose la pruebe; con su visto bueno, se marca ✅ y las casillas que quedan de la spec.
 
 ## Por decidir
 

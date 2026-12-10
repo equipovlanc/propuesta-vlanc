@@ -8,6 +8,23 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-10 · Testimonios, Garantías e Índice bien en ventanas estrechas (y en la Vista del Studio)
+**[web]**
+
+Jose vio que en la Vista «Qué dicen de nosotros» y «Nuestras garantías» no salían bien hasta agrandar el panel.
+Causa: algunas clases de Tailwind con prefijo de tamaño (`md:grid-cols-3`, `md:block`, `sm:grid-cols-2`…) miran el
+ancho real de la ventana, y `index.html` solo forzaba el diseño de escritorio para las `lg:`. En ventanas de menos de
+768 px, Testimonios y Garantías caían a una columna y el Índice perdía su imagen. Le pasaba también a cualquier
+visitante con una ventana estrecha.
+
+- `index.html`: se fuerzan dentro de `#app-container` todas las clases `sm:`, `md:` y `xl:` que se usan; `sm:` va
+  antes que `lg:` para que, si un elemento lleva las dos, gane `lg:`. Al usar una clase nueva con prefijo de tamaño
+  en una diapositiva, hay que añadirla ahí.
+- El cursor propio, fuera del lienzo, sigue escondiéndose en pantallas pequeñas.
+- **Jose, en el Studio:** nada. Recargar.
+
+---
+
 ## 2026-12-09 · Vista: el formulario la mueve al desplazarse y las diapositivas salen en su estado final
 **[web]** · **[Studio desplegado]** · Studio: `5044afc` (subido y publicado) · Decisión: [D13](docs/DECISIONES.md#d13) · Spec: [vista-ligada](docs/specs/vista-ligada.md) (ajustes)
 

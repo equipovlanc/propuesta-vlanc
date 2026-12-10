@@ -4,6 +4,13 @@ Una entrada por sesión, la más reciente arriba: commit de inicio, qué se hizo
 `CHANGELOG.md`, que lleva el detalle) y qué sigue. Las de meses anteriores, a `docs/bitacora/AAAA-MM.md`.
 Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
 
+## 2026-12-10 · Vista: diapositivas que se descolocaban en paneles estrechos
+
+- **Inicio:** web `13df842` · Studio `5044afc`.
+- **Hecho:** Testimonios, Garantías e Índice se descolocaban con la ventana estrecha (clases `md:`/`sm:` sin forzar
+  en `index.html`); arreglado para la Vista y para cualquier visitante. Ver CHANGELOG.
+- **Siguiente:** que Jose dé por buena la vista ligada.
+
 ## 2026-12-09 · Studio VIVE VLANC con vista en vivo
 
 - **Inicio:** web `3ba560c` · Studio `bb988b0`.

@@ -187,6 +187,11 @@
     }
 
     /* Grid cols con lg: */
+    /* sm: va antes que lg: para que, si un elemento lleva los dos, gane lg (como en Tailwind) */
+    #app-container .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
     #app-container .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
@@ -221,6 +226,47 @@
 
     #app-container .lg\:pt-\[76px\] {
       padding-top: 76px !important;
+    }
+
+    /* Lo mismo con sm:, md: y xl: (las que se usan). Sin esto, en una ventana estrecha (la Vista del Studio, un
+       portátil pequeño) Testimonios y Garantías caían a una columna y el Índice perdía su imagen.
+       Al usar una clase nueva con prefijo de tamaño dentro de una diapositiva, añadirla aquí. */
+    #app-container .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    #app-container .hidden.md\:block,
+    #app-container .md\:block {
+      display: block !important;
+    }
+
+    #app-container .md\:w-\[44\.3\%\] {
+      width: 44.3% !important;
+    }
+
+    #app-container .md\:w-\[432px\] {
+      width: 432px !important;
+    }
+
+    #app-container .md\:px-0 {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    #app-container .md\:pl-\[76px\] {
+      padding-left: 76px !important;
+    }
+
+    #app-container .md\:pr-\[120px\] {
+      padding-right: 120px !important;
+    }
+
+    #app-container .md\:p-10 {
+      padding: 2.5rem !important;
+    }
+
+    #app-container .xl\:flex-nowrap {
+      flex-wrap: nowrap !important;
     }
 
     /* ── RENDERIZADO DE TEXTO ──
