@@ -13,7 +13,9 @@ Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
   en local y en producción.
 - **Incidencia:** una prueba automática entró por una dirección mal formada y creó un borrador vacío sin título
   (`drafts.proposal`, con «Z7» en la portada); borrado a los pocos minutos. No tocó ninguna propuesta real.
-- **Siguiente:** que Jose pruebe la vista ligada y la ventana con dos pantallas.
+- **Jose:** probó la ventana en dos pantallas y dio por buena la vista ligada: «Sí, la doy por buena». ✅ en el
+  ROADMAP y la spec cerrada.
+- **Siguiente:** lo que Jose pida.
 
 ## 2026-12-10 · Vista: diapositivas que se descolocaban en paneles estrechos
 

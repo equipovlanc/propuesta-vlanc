@@ -83,7 +83,7 @@ Una sesión de trabajo, pruebas incluidas. Si se pasa, se para y se vuelve a dar
 - [x] La web fuera del Studio se ve igual y no descarga nada nuevo. El Clásico, sin cambios.
 - [x] Probado en producción, dentro del Studio publicado.
 - [x] Revisión sin hallazgos de corrección abiertos.
-- [ ] Jose lo ha probado y dado por bueno.
+- [x] Jose lo ha probado y dado por bueno (2026-12-14: «Sí, la doy por buena»).
 
 ## Ajustes tras la primera prueba de Jose (2026-12-09)
 
@@ -102,7 +102,7 @@ diapositiva […] deberia ser algo parecido al estado final que se imprime».
       fase 2; capturas de Misión, El Proceso, Inversión y Contacto completas.
 - [x] Probado en producción (Studio publicado, `nombre-nombre`): las mismas pruebas, con la rueda de 100 px pasando
       por las fases 1, 3, 4 y 5 (las filas miden ~60 px: una muesca puede saltarse una).
-- [ ] Jose lo ha probado y dado por bueno.
+- [x] Jose lo ha probado y dado por bueno (2026-12-14: «Sí, la doy por buena»).
 
 ## Ventana aparte para una segunda pantalla (2026-12-14)
 
@@ -121,4 +121,4 @@ propuesta (botón «Abrir en otra ventana», unas dos horas), «adelante».
   conectar con la propuesta abierta (lo pidió el revisor: si no, quedaba desconectada sin decirlo).
 - [x] Probado en local (navegador automático).
 - [x] Probado en el Studio publicado (2026-12-14, la misma pasada que en local, en verde).
-- [ ] Jose lo ha probado con dos pantallas.
+- [x] Jose lo ha probado con dos pantallas (2026-12-14: «Sí, la doy por buena»).
