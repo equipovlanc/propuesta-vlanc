@@ -32,11 +32,18 @@ Desde el 2026-12-09 el Studio tiene dos espacios sobre el mismo proyecto y datas
   internos (Misión, El Proceso, Inversión, Ofertas, Pago, Divisoria y Contacto aparecen ya completas). La rueda en la
   Vista pasa de diapositiva en diapositiva. Lo activa `?vista=studio` en la dirección que abre la Vista; fuera de
   ella la web se ve como siempre.
-- Cómo está hecho, en el Studio: `vive/vista.tsx` (la Vista: evalúa la consulta con groq-js sobre el documento y se
-  la manda a la web por postMessage, sin token), `vive/ligado.tsx` (envuelve el formulario: abre la Vista y lo liga),
-  `vive/enlace.ts` (canal entre los dos paneles), `vive/secciones.ts` (qué diapositiva es de qué pestaña) y
-  `vive/consulta.ts` (copia **idéntica** de [../sanity/consulta.ts](../sanity/consulta.ts); la comprobación lo
-  exige). En la web: [../sanity/live.tsx](../sanity/live.tsx).
+- **«Abrir en otra ventana»** (botón arriba de la Vista, 2026-12-14): la misma Vista en una ventana del navegador, para
+  llevarla a otra pantalla, con los mismos datos en vivo y el mismo enlace. Mientras está fuera, la columna dice «La
+  vista está en otra ventana» y se puede cerrar con la ✕; al abrir otra propuesta, la ventana pasa a esa y no se abre
+  la columna. «Traerla aquí» (o cerrar la ventana) la devuelve a la columna. Si el navegador bloquea la ventana, la
+  Vista lo dice: hay que permitir las ventanas emergentes de `propuestasvlanc.sanity.studio`.
+- Cómo está hecho, en el Studio: `vive/datos.ts` (lo usa el formulario: evalúa la consulta con groq-js sobre el
+  documento, con lo que aún no se ha guardado, sin token), `vive/conexion.ts` (conecta una web abierta, la del iframe
+  o la de la ventana, por postMessage), `vive/vista.tsx` (la columna y su botón), `vive/ventana.ts` (la ventana
+  aparte), `vive/ligado.tsx` (envuelve el formulario: abre la Vista y lo liga), `vive/enlace.ts` (canal en memoria
+  entre formulario, columna y ventana), `vive/secciones.ts` (qué diapositiva es de qué pestaña) y `vive/consulta.ts`
+  (copia **idéntica** de [../sanity/consulta.ts](../sanity/consulta.ts); la comprobación lo exige). En la web:
+  [../sanity/live.tsx](../sanity/live.tsx).
 - **Si cambian los ids de diapositiva** de la web (App.tsx), hay que revisar `vive/secciones.ts`; si no, la Vista
   sigue funcionando pero el formulario no sabrá a qué pestaña ir.
 - La Vista se puede cerrar (la ✕ de su panel); no vuelve a abrirse hasta abrir otra propuesta.

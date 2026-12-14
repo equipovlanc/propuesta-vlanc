@@ -4,6 +4,16 @@ Una entrada por sesión, la más reciente arriba: commit de inicio, qué se hizo
 `CHANGELOG.md`, que lleva el detalle) y qué sigue. Las de meses anteriores, a `docs/bitacora/AAAA-MM.md`.
 Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
 
+## 2026-12-14 · La Vista en otra ventana
+
+- **Inicio:** web `b39fbb4` · Studio `5044afc`.
+- **Hecho:** Jose preguntó por tener el visor en una pantalla y el resto en otra; botón «Abrir en otra ventana» en
+  la Vista, con datos en vivo y enlace en los dos sentidos, aunque se cierre la columna. Ver CHANGELOG. CI de la
+  web otra vez en verde (CLAUDE.md pasaba de 100 líneas).
+- **Incidencia:** una prueba automática entró por una dirección mal formada y creó un borrador vacío sin título
+  (`drafts.proposal`, con «Z7» en la portada); borrado a los pocos minutos. No tocó ninguna propuesta real.
+- **Siguiente:** que Jose pruebe la vista ligada y la ventana con dos pantallas.
+
 ## 2026-12-10 · Vista: diapositivas que se descolocaban en paneles estrechos
 
 - **Inicio:** web `13df842` · Studio `5044afc`.

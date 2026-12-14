@@ -103,3 +103,22 @@ diapositiva […] deberia ser algo parecido al estado final que se imprime».
 - [x] Probado en producción (Studio publicado, `nombre-nombre`): las mismas pruebas, con la rueda de 100 px pasando
       por las fases 1, 3, 4 y 5 (las filas miden ~60 px: una muesca puede saltarse una).
 - [ ] Jose lo ha probado y dado por bueno.
+
+## Ventana aparte para una segunda pantalla (2026-12-14)
+
+Jose: «quiero saber si es posible abrir en dos pantallas, es decir el visor en una y todo lo demas en la otra»; a la
+propuesta (botón «Abrir en otra ventana», unas dos horas), «adelante».
+
+- En la columna Vista, un botón **«Abrir en otra ventana»**: abre la web (`?vista=studio`) en una ventana del
+  navegador que se lleva a la otra pantalla. Mismos datos en vivo y mismo enlace en los dos sentidos que la columna.
+- Con la ventana abierta, la columna dice «La vista está en otra ventana» (con «Traerla aquí») y se puede cerrar: el
+  enlace no depende de ella. Los datos se preparan en el formulario, no en la columna.
+- Al abrir otra propuesta con la ventana abierta, la ventana pasa a esa propuesta y no se abre la columna.
+- Al cerrar la ventana, todo vuelve a ser como antes (la columna, si está abierta, vuelve a enseñar la web).
+- Web: `sanity/live.tsx` habla con `window.opener` si no está en un iframe; `enStudio` cuenta también la ventana
+  abierta por el Studio con `?vista=studio`.
+- Si el Studio se recarga, la ventana se recupera sola: su web avisa cada 3 s (`vlanc:sigo`) y el Studio la vuelve a
+  conectar con la propuesta abierta (lo pidió el revisor: si no, quedaba desconectada sin decirlo).
+- [x] Probado en local (navegador automático).
+- [ ] Probado en el Studio publicado.
+- [ ] Jose lo ha probado con dos pantallas.

@@ -8,6 +8,33 @@ Cada entrada indica si requirió acción manual de Jose:
 
 ---
 
+## 2026-12-14 · La Vista, en otra ventana para una segunda pantalla
+**[web]** · **[Studio desplegado]** · Studio: `019f9a5` (subido y publicado) · Decisión: [D13](docs/DECISIONES.md#d13) · Spec: [vista-ligada](docs/specs/vista-ligada.md) (ventana aparte)
+
+Jose preguntó si podía tener el visor en una pantalla y todo lo demás en la otra. Arriba de la Vista hay ahora un
+botón **«Abrir en otra ventana»**: la misma web, en una ventana del navegador que se arrastra a la otra pantalla.
+
+- La ventana recibe lo que se escribe (aún sin guardar) y va ligada al formulario en los dos sentidos, igual que la
+  columna. Mientras está fuera, la columna dice «La vista está en otra ventana» y se puede cerrar con la ✕.
+- Al abrir otra propuesta con la ventana abierta, la ventana pasa a esa y no se abre la columna.
+- «Traerla aquí» (en la columna, abriendo la pestaña Vista del panel) o cerrar la ventana la devuelve a la columna.
+- Si el navegador bloquea la ventana emergente, la Vista lo dice.
+- Si el Studio se recarga con la ventana abierta, la ventana se vuelve a conectar sola en unos segundos (la web de la
+  ventana avisa cada 3 s con `vlanc:sigo`).
+- Studio: los datos para la web los prepara ahora el formulario (`vive/datos.ts`), que está siempre abierto; la
+  conexión con una web, la de la columna o la de la ventana, está en `vive/conexion.ts`, y la ventana en
+  `vive/ventana.ts`. Nueva dependencia directa: `@sanity/icons` (ya venía con Sanity).
+- Web: `sanity/live.tsx` habla con `window.opener` si no está en un iframe, y `App.tsx` cuenta como Studio la
+  ventana abierta por él con `?vista=studio`. Para cualquier visitante, nada cambia.
+- Probado en local con un navegador automático: abrir, saltos en los dos sentidos, texto en vivo (< 1 s), columna
+  cerrada, cambio de propuesta, Studio recargado y «Traerla aquí». Revisado por el revisor: solo acepta mensajes
+  del origen de la web.
+- De paso: `CLAUDE.md` vuelve a 100 líneas (la CI estaba en rojo desde el 2026-12-10 por pasarse dos).
+- **Jose, en el Studio:** nada. Recargar. La primera vez, si el navegador avisa de una ventana emergente bloqueada,
+  permitirla para `propuestasvlanc.sanity.studio`.
+
+---
+
 ## 2026-12-10 · Testimonios, Garantías e Índice bien en ventanas estrechas (y en la Vista del Studio)
 **[web]**
 

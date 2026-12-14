@@ -3,7 +3,7 @@
 Lo primero que se lee al abrir sesión y lo último que se actualiza al cerrarla. El detalle de cada cambio está
 en `CHANGELOG.md`; las decisiones, en `docs/DECISIONES.md`.
 
-Última actualización: 2026-12-10.
+Última actualización: 2026-12-14.
 
 Cada fase y cada tarea lleva su marca al principio de la línea o del título: ✅ hecho, 🔄 en marcha, ⏳ por hacer
 (la pestaña «Plan» del panel las lee, con «Siguiente paso», «Pendiente de Jose» y «Por decidir»).
@@ -25,15 +25,15 @@ formulario en medio y la Vista de la web a la derecha, ligados diapositiva a dia
 - ✅ Método común en los dos repos: ROADMAP, BITÁCORA, comprobación con esquema idéntico y CI (2026-12-04).
 - ✅ Studio VIVE VLANC: marca, pestañas en el orden de la web y vista en vivo, junto al Clásico (2026-12-09).
 - 🔄 Vista propia a la derecha del formulario, ligada diapositiva a diapositiva (hecha y probada en producción el
-  2026-12-09, con los ajustes de su primera prueba: desplazamiento en «All fields» y estado final; falta que Jose
-  la dé por buena).
+  2026-12-09, con los ajustes de su primera prueba: desplazamiento en «All fields» y estado final, y desde el
+  2026-12-14 con «Abrir en otra ventana» para una segunda pantalla; falta que Jose la dé por buena).
 
 ## Siguiente paso
 
 Vista ligada ([D13](DECISIONES.md#d13), spec `docs/specs/vista-ligada.md`) construida, publicada y probada en
-producción, con los ajustes de la primera prueba de Jose (desplazamiento en «All fields» y diapositivas en su
-estado final) y el arreglo de las diapositivas que se descolocaban en paneles estrechos (2026-12-10). Falta que
-Jose la pruebe; con su visto bueno, se marca ✅ y las casillas que quedan de la spec.
+producción, con los ajustes de la primera prueba de Jose, el arreglo de los paneles estrechos (2026-12-10) y la
+ventana aparte para una segunda pantalla (2026-12-14). Falta que Jose la pruebe; con su visto bueno, se marca ✅ y
+las casillas que quedan de la spec.
 
 ## Por decidir
 
@@ -42,7 +42,7 @@ Jose la pruebe; con su visto bueno, se marca ✅ y las casillas que quedan de la
 ## Pendiente de Jose
 
 1. Probar el Studio VIVE VLANC (selector arriba a la izquierda → VIVE VLANC → Propuestas → una propuesta: la Vista
-   se abre sola a la derecha) y darlo por bueno. (La migración cosmética `activar-botones.ts` queda sin ejecutar a propósito: D9.)
+   se abre sola a la derecha), también con «Abrir en otra ventana» en dos pantallas, y darlo por bueno. (La migración cosmética `activar-botones.ts` queda sin ejecutar a propósito: D9.)
 
 ## Procesos abiertos
 

@@ -23,9 +23,13 @@ import StudioLanding from './components/StudioLanding';
 import CustomCursor from './components/CustomCursor';
 import sanityClient from './sanity/client';
 import { PROPOSAL_QUERY } from './sanity/consulta';
-// Vista del Studio (D13): solo dentro de un iframe, y cargada aparte para no pesar en la web.
+// Vista del Studio (D13): dentro de un iframe o en la ventana aparte que abre el Studio (`?vista=studio` y con
+// `window.opener`), y cargada aparte para no pesar en la web.
 const VistaEnVivo = lazy(() => import('./sanity/live'));
-const enStudio = typeof window !== 'undefined' && window.self !== window.top;
+const enStudio =
+  typeof window !== 'undefined' &&
+  (window.self !== window.top ||
+    (!!window.opener && new URLSearchParams(window.location.search).get('vista') === 'studio'));
 // En la Vista del Studio cada diapositiva se ve en su ESTADO FINAL, como al imprimir: sin animaciones de
 // entrada ni pasos internos. Así se revisa el contenido entero de un vistazo (D13). La Vista del Studio
 // abre la web con `?vista=studio`; si alguien incrustara la propuesta en otra página, se vería como siempre.

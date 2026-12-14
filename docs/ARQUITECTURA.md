@@ -23,8 +23,9 @@ La consulta vive en [sanity/consulta.ts](../sanity/consulta.ts) (`PROPOSAL_PROJE
 falla si difieren ([D13](DECISIONES.md#d13)). La usan dos caminos:
 
 - **Normal** (cualquier visitante): `sanityClient.fetch`, solo lo publicado.
-- **Dentro del Studio** (la Vista del espacio VIVE VLANC, a la derecha del formulario): si la web
-  está dentro de un iframe, App monta además [sanity/live.tsx](../sanity/live.tsx), cargado con
+- **Dentro del Studio** (la Vista del espacio VIVE VLANC, a la derecha del formulario o en la ventana aparte que abre
+  su botón «Abrir en otra ventana»): si la web está dentro de un iframe, o en una ventana abierta por el Studio con
+  `?vista=studio` (`window.opener`), App monta además [sanity/live.tsx](../sanity/live.tsx), cargado con
   `React.lazy` para que no pese en la web normal (0,8 KB). El Studio evalúa la misma proyección con
   groq-js sobre el documento que se está editando, **incluido lo que aún no se ha guardado**, y le
   manda el resultado por postMessage (`vlanc:datos`) con cada cambio. App lo pone en `proposalData`
@@ -35,8 +36,8 @@ falla si difieren ([D13](DECISIONES.md#d13)). La usan dos caminos:
   con la lista de ids y si la ha movido alguien) y obedece `vlanc:ir {id}`. El Studio traduce ids a
   pestañas en `vive/secciones.ts`: si cambian los ids de diapositiva, hay que revisar esa tabla.
   Al quitar o añadir diapositivas desde el borrador, App conserva la diapositiva por id.
-- **Estado final en la Vista:** con `?vista=studio` (lo pone el Studio en la dirección del iframe) y solo dentro de
-  un iframe, App pinta la diapositiva actual como en la impresión (`estadoFinal`: `step: 99`, `isPrintMode`,
+- **Estado final en la Vista:** con `?vista=studio` (lo pone el Studio en la dirección del iframe y de la ventana) y
+  solo dentro del Studio (`enStudio`), App pinta la diapositiva actual como en la impresión (`estadoFinal`: `step: 99`, `isPrintMode`,
   `isSectionCompleted`), apaga las animaciones de framer-motion (`MotionGlobalConfig.skipAnimations`), trata todas
   las secciones como completadas (la rueda no consume pasos internos) y los saltos que pide el Studio no esperan
   al bloqueo de animación. Al añadir una animación o un paso nuevo, que respete `isPrintMode`: así sale bien
