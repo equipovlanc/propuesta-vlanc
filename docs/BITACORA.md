@@ -9,7 +9,8 @@ Lo anterior al 2026-12-04 está solo en `CHANGELOG.md`.
 - **Inicio:** web `b39fbb4` · Studio `5044afc`.
 - **Hecho:** Jose preguntó por tener el visor en una pantalla y el resto en otra; botón «Abrir en otra ventana» en
   la Vista, con datos en vivo y enlace en los dos sentidos, aunque se cierre la columna. Ver CHANGELOG. CI de la
-  web otra vez en verde (CLAUDE.md pasaba de 100 líneas).
+  web otra vez en verde (CLAUDE.md pasaba de 100 líneas). Web `f4329b7`, Studio `019f9a5` (publicado); probado
+  en local y en producción.
 - **Incidencia:** una prueba automática entró por una dirección mal formada y creó un borrador vacío sin título
   (`drafts.proposal`, con «Z7» en la portada); borrado a los pocos minutos. No tocó ninguna propuesta real.
 - **Siguiente:** que Jose pruebe la vista ligada y la ventana con dos pantallas.

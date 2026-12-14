@@ -120,5 +120,5 @@ propuesta (botón «Abrir en otra ventana», unas dos horas), «adelante».
 - Si el Studio se recarga, la ventana se recupera sola: su web avisa cada 3 s (`vlanc:sigo`) y el Studio la vuelve a
   conectar con la propuesta abierta (lo pidió el revisor: si no, quedaba desconectada sin decirlo).
 - [x] Probado en local (navegador automático).
-- [ ] Probado en el Studio publicado.
+- [x] Probado en el Studio publicado (2026-12-14, la misma pasada que en local, en verde).
 - [ ] Jose lo ha probado con dos pantallas.

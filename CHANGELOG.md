@@ -27,7 +27,7 @@ botón **«Abrir en otra ventana»**: la misma web, en una ventana del navegador
 - Web: `sanity/live.tsx` habla con `window.opener` si no está en un iframe, y `App.tsx` cuenta como Studio la
   ventana abierta por él con `?vista=studio`. Para cualquier visitante, nada cambia.
 - Probado en local con un navegador automático: abrir, saltos en los dos sentidos, texto en vivo (< 1 s), columna
-  cerrada, cambio de propuesta, Studio recargado y «Traerla aquí». Revisado por el revisor: solo acepta mensajes
+  cerrada, cambio de propuesta, Studio recargado y «Traerla aquí»; y lo mismo en producción. Revisado por el revisor: solo acepta mensajes
   del origen de la web.
 - De paso: `CLAUDE.md` vuelve a 100 líneas (la CI estaba en rojo desde el 2026-12-10 por pasarse dos).
 - **Jose, en el Studio:** nada. Recargar. La primera vez, si el navegador avisa de una ventana emergente bloqueada,
